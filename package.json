@@ -3,17 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint language.js project-gallery.js theme.js",
-    "format": "prettier --write index.html en/index.html styles.css language.js project-gallery.js theme.js eslint.config.js package.json",
-    "format:check": "prettier --check index.html en/index.html styles.css language.js project-gallery.js theme.js eslint.config.js package.json",
+    "lint": "eslint \"*.js\"",
+    "format": "prettier --write index.html en/index.html styles.css \"*.js\" package.json .github/workflows/quality-gate.yml",
+    "format:check": "prettier --check index.html en/index.html styles.css \"*.js\" package.json .github/workflows/quality-gate.yml",
     "prepare": "husky"
   },
   "lint-staged": {
-    "./{language.js,project-gallery.js,theme.js}": [
+    "./*.js": [
       "eslint",
       "prettier --check"
     ],
-    "{index.html,en/index.html,styles.css,eslint.config.js,package.json}": "prettier --check"
+    "./{index.html,en/index.html,styles.css,package.json,.github/workflows/quality-gate.yml}": "prettier --check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
