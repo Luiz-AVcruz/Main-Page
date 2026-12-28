@@ -247,7 +247,6 @@ function criatura(g, agora, q = b, f = fs, jeito = modo, mira = mouse) {
   }
   const ex = q.x + ox * r;
   const ey = y + oy * r;
-  // A criatura dos mods tem dois olhos.
   for (const lado of q.olhos === 2 ? [-1, 1] : [0]) {
     const ro = r * (lado ? 0.4 : 0.55);
     const cx = ex + lado * r * 0.46 - (lado ? ox * r * 0.4 : 0);
@@ -298,12 +297,11 @@ function ceu(g) {
   g.fill();
 }
 
-const sala = $(".sala");
 const visiveis = new Set();
 const vigia = new IntersectionObserver((es) => {
   for (const e of es) visiveis[e.isIntersecting ? "add" : "delete"](e.target);
 });
-[frente, sala, $(".h-app")].forEach((c) => vigia.observe(c));
+[frente, $(".h-app")].forEach((c) => vigia.observe(c));
 
 function lerCores() {
   const cs = getComputedStyle(raiz);
@@ -333,7 +331,6 @@ function quadro(t) {
     g.clearRect(0, 0, larg, alt);
     criatura(g, t);
   }
-  if (visiveis.has(sala)) jogar(dt, t);
   for (const g of grupos) g.quadro(dt, t);
   fim.quadro(dt, t);
   requestAnimationFrame(quadro);
@@ -367,8 +364,7 @@ const mapa = { a: "ArrowLeft", d: "ArrowRight", w: "ArrowUp" };
 addEventListener("keydown", (e) => {
   if (e.key === "F9") {
     e.preventDefault();
-    if (!e.repeat)
-      (visiveis.has(sala) && !visiveis.has(frente) ? trocarQuem : alternar)();
+    if (!e.repeat) alternar();
     return;
   }
   if (
@@ -376,7 +372,7 @@ addEventListener("keydown", (e) => {
     e.ctrlKey ||
     e.metaKey ||
     e.altKey ||
-    e.target.matches?.("input,textarea,select")
+    e.target.closest?.("input,textarea,select,[contenteditable]")
   )
     return;
   if (e.key === "Escape") return mudarModo("ia");
@@ -431,331 +427,6 @@ const arrumar = () => letras.forEach((l) => mover(l, 0, 0));
 function mudarHora(h) {
   raiz.dataset.hora = h;
   if (larg) pintarFundo();
-}
-
-/* Open Session Panel: cargos e valores padrão do mod. 0 bloqueado, 1 apenas em si, 2 qualquer jogador. */
-const permissoes = [
-  ["heal", txt("Curar", "Heal"), 1],
-  ["respawn", txt("Reaparecer", "Respawn"), 1],
-  ["bring", txt("Trazer jogador", "Bring player"), 1],
-  ["freeze", txt("Congelar", "Freeze"), 1],
-  ["fly", txt("Voar", "Fly"), 1],
-  ["speed", txt("Mudar a velocidade", "Change speed"), 1],
-  ["tools", txt("Liberar ferramentas", "Allow tools"), 1],
-  ["announce", txt("Enviar anúncios", "Send announcements"), 0],
-  ["rain", txt("Mudar a chuva", "Change the rain"), 0],
-];
-const cargos = {
-  guest: { nome: txt("Convidado", "Guest"), v: {} },
-  self: {
-    nome: txt("Apenas em si", "Self only"),
-    v: { heal: 1, respawn: 1, fly: 1, speed: 1, tools: 1 },
-  },
-  helper: {
-    nome: txt("Ajudante", "Helper"),
-    v: { heal: 2, respawn: 2, bring: 2, announce: 2 },
-  },
-  moderator: {
-    nome: txt("Moderador", "Moderator"),
-    v: {
-      heal: 2,
-      respawn: 2,
-      bring: 2,
-      freeze: 2,
-      speed: 2,
-      tools: 2,
-      announce: 2,
-    },
-  },
-  admin: {
-    nome: txt("Administrador", "Administrator"),
-    v: Object.fromEntries(permissoes.map((p) => [p[0], 2])),
-  },
-};
-const jogadores = [
-  { nome: "Ana", cargo: "guest" },
-  { nome: "Bruno", cargo: "guest" },
-  { nome: "Caio", cargo: "guest" },
-];
-let jogador = jogadores[0];
-const O = Object.fromEntries($$("[data-o]").map((e) => [e.dataset.o, e]));
-const escolha = $("#cargo");
-for (const [id, c] of Object.entries(cargos))
-  escolha.add(new Option(c.nome, id));
-for (const j of jogadores) {
-  const l = document.createElement("label");
-  l.innerHTML = `<input type="radio" name="jogador"><span>${j.nome}<small></small></span>`;
-  l.firstChild.onchange = () => {
-    jogador = j;
-    mostrarOsp();
-  };
-  j.el = $("small", l);
-  j.radio = l.firstChild;
-  $(".o-jogadores").append(l);
-}
-escolha.onchange = () => {
-  jogador.cargo = escolha.value;
-  mostrarOsp();
-};
-const linhasOsp = permissoes.map(([id, nome, alvo]) => {
-  const li = document.createElement("li");
-  li.innerHTML = `<span>${nome}</span><button type="button"></button>`;
-  li.lastChild.onclick = () => {
-    const v = cargos[jogador.cargo].v;
-    v[id] = ((v[id] ?? 0) + (alvo ? 1 : 2)) % (alvo ? 3 : 4);
-    mostrarOsp();
-  };
-  $(".o-perms ul").append(li);
-  return { id, nome, alvo, botao: li.lastChild };
-});
-function mostrarOsp() {
-  const c = cargos[jogador.cargo];
-  O.nome.textContent = jogador.nome;
-  O.cargo.textContent = c.nome;
-  escolha.value = jogador.cargo;
-  for (const j of jogadores) {
-    j.el.textContent = cargos[j.cargo].nome;
-    j.radio.checked = j === jogador;
-  }
-  for (const { id, nome, alvo, botao } of linhasOsp) {
-    const v = c.v[id] ?? 0;
-    botao.dataset.v = v;
-    botao.textContent = [
-      txt("Bloqueado", "Blocked"),
-      txt("Apenas em si", "Self only"),
-      alvo
-        ? txt("Qualquer jogador", "Any player")
-        : txt("Permitido", "Allowed"),
-    ][v];
-    botao.ariaLabel = `${nome}: ${botao.textContent}. ${txt("Alterar", "Change")}`;
-  }
-}
-
-/* Control R.E.P.O.: só a ideia do mod, numa sala de 120 x 62. Não reproduz o jogo. */
-const rApp = $(".r-app");
-const dica = $(".r-dica");
-const monstro = { x: 60, y: 34, dir: 1 };
-const amigos = [
-  { nome: "Ana", cor: "#8fd0b4", x: 24, y: 20, ax: 24, ay: 20, pego: 0 },
-  { nome: "Bruno", cor: "#9dbbe8", x: 98, y: 44, ax: 98, ay: 44, pego: 0 },
-];
-const destino = { x: 60, y: 34 };
-const ir = new Set();
-let quem = "ia";
-let pegos = 0;
-const toque = matchMedia("(pointer: coarse)");
-const dist = (a, c) => Math.hypot(a.x - c.x, a.y - c.y);
-const prender = (e) => {
-  e.x = Math.max(8, Math.min(112, e.x));
-  e.y = Math.max(12, Math.min(54, e.y));
-};
-function andar(e, x, y, passo) {
-  const d = Math.hypot(x - e.x, y - e.y);
-  if (d < 0.5) return;
-  const p = Math.min(d, passo);
-  e.x += ((x - e.x) / d) * p;
-  e.y += ((y - e.y) / d) * p;
-}
-function contar() {
-  if (quem === "ia")
-    dica.textContent = txt(
-      "O monstro age sozinho. Escolha “Você” para assumir.",
-      "The monster acts on its own. Choose “You” to take over.",
-    );
-  else if (!pegos)
-    dica.textContent = toque.matches
-      ? txt(
-          "Agora ele obedece a você. Toque na sala para levá-lo até os amigos.",
-          "Now it obeys you. Tap the room to lead it to the friends.",
-        )
-      : txt(
-          "Agora ele obedece a você. Mova o mouse pela sala e alcance os amigos.",
-          "Now it obeys you. Move the mouse around the room and catch the friends.",
-        );
-  else
-    dica.textContent = txt(
-      `Você alcançou ${pegos} ${pegos === 1 ? "vez" : "vezes"}. Escolha “O computador” para devolver o monstro.`,
-      `You caught them ${pegos} ${pegos === 1 ? "time" : "times"}. Choose “The computer” to hand the monster back.`,
-    );
-}
-function mudarQuem(q) {
-  quem = q;
-  pegos = 0;
-  ir.clear();
-  Object.assign(destino, { x: monstro.x, y: monstro.y });
-  rApp.classList.toggle("voce", q === "voce");
-  $(`[name=quem][value=${q}]`).checked = true;
-  contar();
-}
-const trocarQuem = () => mudarQuem(quem === "ia" ? "voce" : "ia");
-for (const i of $$("[name=quem]")) i.onchange = () => mudarQuem(i.value);
-function apontar(e) {
-  const r = sala.getBoundingClientRect();
-  destino.x = ((e.clientX - r.left) / r.width) * 120;
-  destino.y = ((e.clientY - r.top) / r.height) * 62;
-}
-sala.onpointermove = (e) => quem === "voce" && apontar(e);
-sala.onpointerdown = (e) => {
-  if (quem === "ia") mudarQuem("voce");
-  apontar(e);
-};
-const setas = {
-  ArrowLeft: [-1, 0],
-  ArrowRight: [1, 0],
-  ArrowUp: [0, -1],
-  ArrowDown: [0, 1],
-};
-sala.onkeydown = (e) => {
-  if (!setas[e.key] || quem !== "voce") return;
-  e.preventDefault();
-  e.stopPropagation();
-  ir.add(e.key);
-};
-addEventListener("keyup", (e) => ir.delete(e.key));
-sala.onblur = () => ir.clear();
-function jogar(dt, t) {
-  const parado = calmo.matches && quem === "ia";
-  const antes = monstro.x;
-  if (quem === "voce") {
-    if (ir.size) {
-      destino.x = monstro.x;
-      destino.y = monstro.y;
-      for (const k of ir) {
-        destino.x += setas[k][0] * 6;
-        destino.y += setas[k][1] * 6;
-      }
-    }
-    andar(monstro, destino.x, destino.y, 46 * dt);
-  } else if (!parado) {
-    const alvo = amigos
-      .filter((a) => !a.pego)
-      .sort((a, c) => dist(a, monstro) - dist(c, monstro))[0];
-    if (alvo) andar(monstro, alvo.x, alvo.y, 13 * dt);
-  }
-  prender(monstro);
-  if (Math.abs(monstro.x - antes) > 0.02)
-    monstro.dir = Math.sign(monstro.x - antes);
-  for (const a of amigos) {
-    if (a.pego) {
-      a.pego = Math.max(0, a.pego - dt);
-      // Quem foi alcançado volta longe do monstro.
-      if (!a.pego)
-        Object.assign(
-          a,
-          { x: monstro.x > 60 ? 12 : 108, y: a === amigos[0] ? 20 : 46 },
-          { ax: 60, ay: 34 },
-        );
-      continue;
-    }
-    if (parado) continue;
-    const d = dist(a, monstro);
-    if (d < 26) {
-      let fx = (a.x - monstro.x) / d;
-      let fy = (a.y - monstro.y) / d;
-      // Perto da parede, escapa de lado em vez de ficar encurralado à toa.
-      if (a.x < 14 || a.x > 106) fy = fy < 0 && a.y > 16 ? -1 : 1;
-      if (a.y < 16 || a.y > 50) fx = fx < 0 && a.x > 14 ? -1 : 1;
-      andar(a, a.x + fx * 10, a.y + fy * 10, 22 * dt);
-      a.ax = a.x;
-      a.ay = a.y;
-    } else {
-      if (Math.hypot(a.ax - a.x, a.ay - a.y) < 1)
-        Object.assign(a, {
-          ax: 12 + Math.random() * 96,
-          ay: 16 + Math.random() * 34,
-        });
-      andar(a, a.ax, a.ay, 9 * dt);
-    }
-    prender(a);
-    if (dist(a, monstro) < 9) {
-      a.pego = 1.6;
-      // Fica ao lado do monstro, do lado em que há espaço.
-      a.x =
-        monstro.x +
-        (monstro.x > 90 || (monstro.x > 30 && a.x < monstro.x) ? -13 : 13);
-      a.y = monstro.y + 1.5;
-      if (quem === "voce") {
-        pegos++;
-        contar();
-      }
-    }
-  }
-  desenharSala(t);
-}
-function desenharSala(t) {
-  const dpr = Math.min(devicePixelRatio, 2);
-  const w = Math.round(sala.clientWidth * dpr);
-  if (sala.width !== w) {
-    sala.width = w;
-    sala.height = Math.round((w * 62) / 120);
-  }
-  const g = sala.getContext("2d");
-  const k = w / 120;
-  g.setTransform(k, 0, 0, k, 0, 0);
-  g.fillStyle = "#56472c";
-  g.fillRect(0, 0, 120, 62);
-  g.fillStyle = "#4b3d25";
-  for (let y = 10; y < 62; y += 10.4) g.fillRect(0, y, 120, 0.4);
-  g.textAlign = "center";
-  g.font = `700 ${(15 * dpr) / k}px Cantarell,"Open Sans",sans-serif`;
-  const sombra = (e, r) => {
-    g.fillStyle = "#2b241966";
-    g.beginPath();
-    g.ellipse(e.x, e.y + r * 1.15, r, r * 0.3, 0, 0, 7);
-    g.fill();
-  };
-  const olho = (x, y, r, dx, dy) => {
-    g.fillStyle = "#fff6e6";
-    g.beginPath();
-    g.arc(x, y, r, 0, 7);
-    g.fill();
-    g.fillStyle = "#23130e";
-    g.beginPath();
-    g.arc(x + dx * r * 0.4, y + dy * r * 0.4, r * 0.5, 0, 7);
-    g.fill();
-  };
-  for (const a of [...amigos].sort((p, q) => p.y - q.y)) {
-    const tremor = a.pego && !calmo.matches ? Math.sin(t / 25) * 0.5 : 0;
-    const d = dist(a, monstro) || 1;
-    const dx = (monstro.x - a.x) / d;
-    const dy = (monstro.y - a.y) / d;
-    sombra(a, 4);
-    g.fillStyle = a.cor;
-    g.beginPath();
-    g.roundRect(a.x - 3.6 + tremor, a.y - 4.6, 7.2, 9.4, 2.2);
-    g.fill();
-    olho(a.x - 1.6 + tremor, a.y - 1.4, 1.35, dx, dy);
-    olho(a.x + 1.6 + tremor, a.y - 1.4, 1.35, dx, dy);
-    g.fillStyle = "#fff6e6";
-    g.fillText(
-      a.pego ? `${a.nome}: ${txt("“Ai!”", "“Ouch!”")}` : a.nome,
-      a.x,
-      a.y - 6.6,
-    );
-  }
-  sombra(monstro, 6.4);
-  g.strokeStyle = g.fillStyle = cor1;
-  g.lineWidth = 0.7;
-  g.lineCap = "round";
-  g.beginPath();
-  for (const { a, c } of pelos) {
-    g.moveTo(monstro.x + Math.cos(a) * 6, monstro.y + Math.sin(a) * 6);
-    g.lineTo(
-      monstro.x + Math.cos(a) * 6 * (1.1 + c),
-      monstro.y + Math.sin(a) * 6 * (1.1 + c),
-    );
-  }
-  g.stroke();
-  g.beginPath();
-  g.arc(monstro.x, monstro.y, 6.2, 0, 7);
-  g.fill();
-  olho(monstro.x + monstro.dir * 1.8, monstro.y - 0.6, 3.3, monstro.dir, 0);
-  g.fillStyle = "#fff6e6";
-  g.fillText(
-    quem === "voce" ? txt("Você", "You") : txt("Computador", "Computer"),
-    monstro.x,
-    monstro.y - 9.4,
-  );
 }
 
 /* Horas */
@@ -1002,125 +673,226 @@ $("[data-f=copiar]").onclick = async () => {
   }
 };
 
-/* Exemplos guiados: o visitante usa o controle destacado ou deixa a página fazer. */
-const guias = {};
-function criarGuia(id, demo, zerar, passos) {
-  const el = $(`[data-guia=${id}]`);
-  const itens = $$("li", el);
-  const botao = $("button", el);
-  let n = 0;
-  let mexeu = false;
-  const conferir = () => {
-    if (n < passos.length && passos[n].ok?.()) avancar();
-  };
-  function avancar() {
-    n++;
-    mexeu = true;
-    mostrar();
-    const alvo = passos[n - 1].ver?.() ?? passos[n]?.alvo();
-    // Em telas estreitas o guia fica preso embaixo e não pode cobrir o resultado.
-    if (alvo)
-      alvo.style.scrollMarginBottom =
-        getComputedStyle(el).position === "sticky"
-          ? `${el.offsetHeight + 16}px`
-          : "16px";
-    alvo?.scrollIntoView({
-      block: "nearest",
-      behavior: calmo.matches ? "auto" : "smooth",
-    });
-  }
-  function mostrar() {
-    itens.forEach((li, i) => {
-      li.className =
-        i < n
-          ? i === n - 1
-            ? "feito ultimo"
-            : "feito"
-          : i === n
-            ? "agora"
-            : "";
-      li.ariaCurrent = i === n ? "step" : null;
-    });
-    el.classList.toggle("andando", mexeu);
-    for (const a of $$(".aqui", demo)) a.classList.remove("aqui");
-    if (n < passos.length) passos[n].alvo()?.classList.add("aqui");
-    botao.textContent =
-      n === passos.length
-        ? txt("Recomeçar", "Start over")
-        : n
-          ? txt("Próximo passo", "Next step")
-          : txt("Ver exemplo", "See example");
-  }
-  botao.onclick = () => {
-    if (n === passos.length) {
-      zerar();
-      n = 0;
-      mexeu = false;
-      return mostrar();
-    }
-    const antes = n;
-    passos[n].fazer?.();
-    if (n === antes && !passos[n].espera) avancar();
-  };
-  for (const ev of ["click", "change"])
-    demo.addEventListener(ev, () => setTimeout(conferir));
-  $("ol", el).ariaLive = "polite";
-  mostrar();
-  guias[id] = { conferir };
-}
-criarGuia(
-  "osp",
-  $(".o-app"),
-  () => {
-    for (const j of jogadores) j.cargo = "guest";
-    cargos.guest.v = {};
-    jogador = jogadores[0];
-    mostrarOsp();
-  },
-  [
-    {
-      alvo: () => escolha,
-      fazer: () => {
-        jogador = jogadores[0];
-        jogador.cargo = "helper";
-        mostrarOsp();
-      },
-      ok: () => jogadores[0].cargo === "helper",
-      ver: () => $(".o-perms"),
-    },
-    {
-      alvo: () => jogadores[2].radio.nextElementSibling,
-      fazer: () => jogadores[2].radio.click(),
-      ok: () => jogador === jogadores[2],
-      ver: () => $(".o-perms"),
-    },
-    {
-      alvo: () => linhasOsp.at(-1).botao,
-      fazer: () => {
-        cargos.guest.v.rain = 2;
-        jogador = jogadores[2];
-        jogador.cargo = "guest";
-        mostrarOsp();
-      },
-      ok: () => cargos.guest.v.rain === 2,
-      ver: () => linhasOsp.at(-1).botao,
-    },
-  ],
-);
-/* Mods: dois painéis lado a lado e uma criatura que puxa o que está fora.
-   Sem JavaScript, os projetos aparecem um abaixo do outro. */
 const suave = (t) => ((t = Math.max(0, Math.min(1, t))), t * t * (3 - 2 * t));
-// Três trancos na corda, cada um mais longo que o anterior.
-const trancos = [
-  [0.16, 0.2],
-  [0.34, 0.3],
-  [0.52, 0.5],
-];
-const puxada = (t) =>
-  trancos.reduce((s, [ini, peso]) => s + peso * suave((t - ini) / 0.2), 0);
+
+/* Notas: a página de exemplo do protótipo, com os dois sons feitos aqui e traços que seguem o parágrafo. */
+const notas = (() => {
+  const app = $(".n-app");
+  const folha = $(".n-folha");
+  const tela = $("canvas", folha);
+  const [btTexto, btCaneta, btDesfazer] = $$(".n-barra button");
+  const blocos = $$("h4, [data-texto], .n-grafico, .n-audio", folha);
+  const DURA = 2.2;
+  const TAXA = 22050;
+
+  // Um acorde com sete harmônicos por nota. Só o ataque muda de um som para o outro.
+  const total = Math.floor(TAXA * DURA);
+  let acorde = null;
+  function sintetizar(ataque) {
+    acorde ??= Float32Array.from({ length: total }, (_, i) => {
+      let x = 0;
+      for (const f of [110, 164.81, 220, 277.18])
+        for (let k = 1; k <= 7; k++)
+          x += Math.sin((2 * Math.PI * f * k * i) / TAXA + k) / k ** 1.4;
+      return x / 9;
+    });
+    return acorde.map((x, i) => {
+      const s = i / TAXA;
+      const volume =
+        s < ataque
+          ? s / ataque
+          : s < ataque + 0.12
+            ? 1 - (0.4 * (s - ataque)) / 0.12
+            : s < 1.6
+              ? 0.6
+              : 0.6 * Math.max(0, 1 - (s - 1.6) / 0.5) ** 2;
+      return Math.max(-1, Math.min(1, x * volume));
+    });
+  }
+
+  let audio = null;
+  let tocando = null;
+  function parar() {
+    if (!tocando) return;
+    const { som, fonte } = tocando;
+    tocando = null;
+    fonte.onended = null;
+    fonte.stop();
+    som.el.classList.remove("tocando");
+    som.botao.ariaLabel = som.rotulo;
+    som.onda.style.setProperty("--p", 0);
+  }
+  async function tocar(som, de = 0) {
+    parar();
+    audio ??= new AudioContext();
+    if (!som.buffer) {
+      som.buffer = audio.createBuffer(1, total, TAXA);
+      som.buffer.copyToChannel(som.amostras, 0);
+    }
+    const fonte = audio.createBufferSource();
+    const volume = audio.createGain();
+    volume.gain.value = 0.4;
+    fonte.buffer = som.buffer;
+    fonte.connect(volume).connect(audio.destination);
+    fonte.onended = parar;
+    const este = (tocando = { som, fonte, inicio: 0 });
+    som.el.classList.add("tocando");
+    som.botao.ariaLabel = txt("Parar o som", "Stop the sound");
+    await audio.resume();
+    if (tocando !== este) return;
+    fonte.start(0, de);
+    este.inicio = audio.currentTime - de;
+    requestAnimationFrame(acompanhar);
+  }
+  function acompanhar() {
+    if (!tocando) return;
+    const p = (audio.currentTime - tocando.inicio) / DURA;
+    tocando.som.onda.style.setProperty("--p", Math.max(0, Math.min(1, p)));
+    requestAnimationFrame(acompanhar);
+  }
+  for (const el of $$(".n-som", folha)) {
+    const botao = $(".n-tocar", el);
+    const som = {
+      el,
+      botao,
+      rotulo: botao.ariaLabel,
+      onda: $(".n-onda", el),
+      amostras: sintetizar(+el.dataset.ataque),
+    };
+    const n = 90;
+    const passoN = Math.floor(total / n);
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      let pico = 0.02;
+      for (let j = i * passoN; j < (i + 1) * passoN; j++)
+        pico = Math.max(pico, Math.abs(som.amostras[j]));
+      d += `M${i + 0.5} ${(50 - pico * 80).toFixed(1)}V${(50 + pico * 80).toFixed(1)}`;
+    }
+    const desenho = `<svg viewBox="0 0 ${n} 100" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+    som.onda.innerHTML = desenho + desenho;
+    botao.onclick = () => (tocando?.som === som ? parar() : tocar(som));
+    $(".n-momento", el).onclick = () => tocar(som);
+    som.onda.onclick = (e) => {
+      const r = som.onda.getBoundingClientRect();
+      tocar(som, Math.max(0, ((e.clientX - r.left) / r.width) * DURA));
+    };
+  }
+
+  for (const p of $$("[data-texto]", folha)) {
+    // Texto editável mostra as quebras de linha do HTML; aqui elas viram espaços.
+    p.innerHTML = p.innerHTML.trim().replace(/\s+/g, " ");
+    try {
+      p.contentEditable = "plaintext-only";
+    } catch {
+      p.contentEditable = "true";
+    }
+    p.role = "textbox";
+    p.ariaMultiLine = "true";
+    p.ariaLabel = txt("Parágrafo editável", "Editable paragraph");
+    p.spellcheck = false;
+    p.onkeydown = (e) => e.key === "Enter" && e.preventDefault();
+    p.oninput = desenhar;
+  }
+
+  // Cada traço guarda o bloco em que começou: x em fração da largura, y em pixels a partir do topo.
+  const tracos = [
+    {
+      bloco: $("strong", folha),
+      pontos: Array.from({ length: 34 }, (_, i) => {
+        const a = -2.2 + (i / 33) * 6.9;
+        return [
+          0.5 + Math.cos(a) * (0.57 + i * 0.0015),
+          13 + Math.sin(a) * (15 + i * 0.09),
+        ];
+      }),
+    },
+  ];
+  let traco = null;
+  function desenhar() {
+    const base = folha.getBoundingClientRect();
+    if (!base.width) return;
+    const dpr = Math.min(devicePixelRatio, 2);
+    const w = Math.round(base.width * dpr);
+    const h = Math.round(base.height * dpr);
+    if (tela.width !== w || tela.height !== h) {
+      tela.width = w;
+      tela.height = h;
+    }
+    const g = tela.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, base.width, base.height);
+    g.strokeStyle = "#b3261e";
+    g.lineWidth = 2.5;
+    g.lineCap = g.lineJoin = "round";
+    for (const { bloco, pontos } of tracos) {
+      if (!bloco.isConnected) continue;
+      const r = bloco.getBoundingClientRect();
+      const em = ([x, y]) => [
+        r.left - base.left + x * r.width,
+        r.top - base.top + y,
+      ];
+      g.beginPath();
+      g.moveTo(...em(pontos[0]));
+      for (let i = 1; i < pontos.length; i++) {
+        const [x, y] = em(pontos[i - 1]);
+        const [x2, y2] = em(pontos[i]);
+        g.quadraticCurveTo(x, y, (x + x2) / 2, (y + y2) / 2);
+      }
+      g.lineTo(...em(pontos.at(-1)));
+      g.stroke();
+    }
+    btDesfazer.disabled = !tracos.length;
+  }
+  function usar(caneta) {
+    app.classList.toggle("riscando", caneta);
+    btTexto.ariaPressed = !caneta;
+    btCaneta.ariaPressed = caneta;
+  }
+  btTexto.onclick = () => usar(false);
+  btCaneta.onclick = () => usar(true);
+  btDesfazer.onclick = () => {
+    tracos.pop();
+    desenhar();
+    if (btDesfazer.disabled) btCaneta.focus({ preventScroll: true });
+  };
+  const anotar = (e) => {
+    const r = traco.bloco.getBoundingClientRect();
+    traco.pontos.push([(e.clientX - r.left) / r.width, e.clientY - r.top]);
+  };
+  tela.onpointerdown = (e) => {
+    if (e.button || !e.isPrimary) return;
+    tela.setPointerCapture(e.pointerId);
+    const longe = (el) => {
+      const r = el.getBoundingClientRect();
+      return Math.hypot(
+        Math.max(r.left - e.clientX, 0, e.clientX - r.right),
+        Math.max(r.top - e.clientY, 0, e.clientY - r.bottom),
+      );
+    };
+    const bloco = blocos.reduce((a, c) => (longe(c) < longe(a) ? c : a));
+    traco = { bloco, pontos: [] };
+    tracos.push(traco);
+    anotar(e);
+    desenhar();
+  };
+  tela.onpointermove = (e) => {
+    if (!traco) return;
+    anotar(e);
+    desenhar();
+  };
+  tela.onpointerup = tela.onpointercancel = () => (traco = null);
+  app.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") usar(false);
+  });
+
+  new ResizeObserver(desenhar).observe(folha);
+  document.fonts.addEventListener("loadingdone", desenhar);
+  return { parar };
+})();
 
 /* Aplicativos: cada um abre com um gesto do próprio assunto.
-   Horas: um ponteiro dá a volta. Finanças: a barra da fatura desce e se divide. */
+   Horas: um ponteiro dá a volta. Finanças: a barra da fatura desce e se divide.
+   Notas: uma caneta risca a página de cima a baixo. */
 const partesFatura = [
   [0, 0.56, "#8aa67e"],
   [0.56, 0.8, "#c9826b"],
@@ -1155,11 +927,12 @@ function criarTroca(el) {
       paineis[i].inert = i !== aberta;
       paineis[i].classList.toggle("fora", i !== aberta);
     });
-    seguinte.textContent = aberta
-      ? `← ${txt("Ver", "See")} ${nomes[0]}`
-      : `${txt("Ver", "See")} ${nomes[1]} →`;
+    seguinte.textContent =
+      aberta < abas.length - 1
+        ? `${txt("Ver", "See")} ${nomes[aberta + 1]} →`
+        : `← ${txt("Ver", "See")} ${nomes[0]}`;
   }
-  function comecar(entra) {
+  function comecar(entra, sai) {
     const alturas = paineis.map((p) => {
       p.style.height = "auto";
       const h = p.offsetHeight;
@@ -1172,7 +945,7 @@ function criarTroca(el) {
     const y0 = Math.min(Math.max(0, -r.top), h - 80);
     const y1 = Math.max(y0 + 80, Math.min(h, innerHeight - r.top));
     const dpr = Math.min(devicePixelRatio, 2);
-    cena = { entra, p: 0, rumo: 1, alturas, w: r.width, y0, y1, dpr };
+    cena = { entra, sai, p: 0, rumo: 1, alturas, w: r.width, y0, y1, dpr };
     tela.hidden = false;
     tela.style.top = `${y0}px`;
     tela.style.height = `${y1 - y0}px`;
@@ -1180,6 +953,7 @@ function criarTroca(el) {
     tela.height = Math.round((y1 - y0) * dpr);
     palco.classList.add("mexendo");
     paineis[entra].classList.add("entrando");
+    paineis[sai].classList.add("saindo");
     pintar();
   }
   function parar() {
@@ -1188,20 +962,20 @@ function criarTroca(el) {
     palco.classList.remove("mexendo");
     palco.style.height = "";
     for (const p of paineis) {
-      p.classList.remove("entrando");
+      p.classList.remove("entrando", "saindo");
       p.style.clipPath = "";
     }
     marcar();
   }
   function pintar() {
-    const { entra, p, alturas, w, y0, y1, dpr } = cena;
+    const { entra, sai, p, alturas, w, y0, y1, dpr } = cena;
     const h = y1 - y0;
     const g = tela.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
-    palco.style.height = `${alturas[1 - entra] + (alturas[entra] - alturas[1 - entra]) * suave(p)}px`;
+    palco.style.height = `${alturas[sai] + (alturas[entra] - alturas[sai]) * suave(p)}px`;
     paineis[entra].style.clipPath =
-      `polygon(${(entra ? dividir : girar)(g, p, w, h).map(([x, y]) => `${x.toFixed(1)}px ${(y + y0).toFixed(1)}px`)})`;
+      `polygon(${[girar, dividir, escrever][entra](g, p, w, h).map(([x, y]) => `${x.toFixed(1)}px ${(y + y0).toFixed(1)}px`)})`;
   }
   function girar(g, p, w, h) {
     const volta = suave(p) * Math.PI * 2;
@@ -1273,12 +1047,71 @@ function criarTroca(el) {
     return forma;
   }
 
+  function escrever(g, p, w, h) {
+    // A caneta vai e volta; o que ela já cobriu mostra a página nova.
+    const linhas = Math.max(3, Math.round(h / 130));
+    const alt = h / linhas;
+    const anda = Math.min(linhas - 0.001, p * linhas);
+    const i = Math.floor(anda);
+    const volta = i % 2;
+    const avanco = suave(anda - i);
+    const x = (volta ? 1 - avanco : avanco) * w;
+    const y = i ? i * alt : -1e4;
+    const y2 = i === linhas - 1 ? 1e4 : (i + 1) * alt;
+    const [a, c] = volta ? [y, y2] : [y2, y];
+    const forma = [
+      [0, -1e4],
+      [w, -1e4],
+      [w, c],
+      [x, c],
+      [x, a],
+      [0, a],
+    ];
+    const meio = (i + 0.5) * alt;
+    const onda = (px) => meio + Math.sin(px / 17) * alt * 0.2;
+    g.globalAlpha = Math.min(1, p * 12, (1 - p) * 8);
+    g.lineCap = g.lineJoin = "round";
+    g.strokeStyle = "#1b53a1";
+    g.lineWidth = 5;
+    g.beginPath();
+    for (let px = volta ? w : 0; volta ? px > x : px < x; px += volta ? -4 : 4)
+      g.lineTo(px, onda(px));
+    g.lineTo(x, onda(x));
+    g.stroke();
+    g.save();
+    g.translate(x, onda(x));
+    g.rotate(-0.85);
+    for (const [cor, de, ate, l] of [
+      ["#23211f", 20, 150, 22],
+      ["#f2f1ef", 24, 146, 15],
+      ["#1b53a1", 112, 146, 15],
+    ]) {
+      g.fillStyle = cor;
+      g.beginPath();
+      g.roundRect(de, -l / 2, ate - de, l, 4);
+      g.fill();
+    }
+    g.fillStyle = "#23211f";
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(24, -9);
+    g.lineTo(24, 9);
+    g.fill();
+    g.restore();
+    g.globalAlpha = 1;
+    return forma;
+  }
+
   function trocar(n, como) {
     if (n === aberta) return;
+    notas.parar();
+    const sai = aberta;
     aberta = n;
     if (como === "direto" || calmo.matches) return parar();
+    // Um terceiro painel no meio da troca: a atual termina e a nova começa.
+    if (cena && n !== cena.entra && n !== cena.sai) parar();
     if (cena) cena.rumo = cena.entra === n ? 1 : -1;
-    else comecar(n);
+    else comecar(n, sai);
     marcar();
   }
 
@@ -1289,19 +1122,24 @@ function criarTroca(el) {
       !e.isPrimary ||
       cena ||
       calmo.matches ||
-      e.target.closest("textarea")
+      e.target.closest("textarea, .riscando canvas")
     )
       return;
     mao = { id: e.pointerId, x: e.clientX, y: e.clientY, ativa: false };
   });
   addEventListener("pointermove", (e) => {
     if (!mao || e.pointerId !== mao.id) return;
-    const avanco = (mao.x - e.clientX) * (aberta ? -1 : 1);
+    const andou = mao.x - e.clientX;
     if (!mao.ativa) {
-      if (avanco < 10 || avanco < Math.abs(e.clientY - mao.y) || cena) return;
+      const alvo = aberta + Math.sign(andou);
+      if (Math.abs(andou) < 10 || Math.abs(andou) < Math.abs(e.clientY - mao.y))
+        return;
+      if (cena || !paineis[alvo]) return;
       mao.ativa = true;
-      comecar(1 - aberta);
+      mao.lado = Math.sign(andou);
+      comecar(alvo, aberta);
     }
+    const avanco = andou * mao.lado;
     cena.p = Math.max(0, Math.min(0.95, avanco / cena.w));
     pintar();
   });
@@ -1348,7 +1186,13 @@ function ligarAbas(el, abas, paineis, seguinte, trocar, qual) {
   abas.forEach((a, i) => {
     a.onclick = () => trocar(i);
     a.onkeydown = (e) => {
-      const n = { ArrowRight: 1 - i, ArrowLeft: 1 - i, Home: 0, End: 1 }[e.key];
+      const fim = abas.length - 1;
+      const n = {
+        ArrowRight: i === fim ? 0 : i + 1,
+        ArrowLeft: i ? i - 1 : fim,
+        Home: 0,
+        End: fim,
+      }[e.key];
       if (n === undefined) return;
       e.preventDefault();
       e.stopPropagation();
@@ -1359,369 +1203,18 @@ function ligarAbas(el, abas, paineis, seguinte, trocar, qual) {
     paineis[i].setAttribute("aria-labelledby", a.id);
   });
   seguinte.onclick = () => {
-    trocar(1 - qual());
+    trocar((qual() + 1) % abas.length);
     abas[qual()].focus({ preventScroll: true });
     el.scrollIntoView();
   };
 }
 
-function criarGrupo(el, aparencia) {
-  const abas = $$("[role=tab]", el);
-  const paineis = $$(".obra", el);
-  const palco = $(".palco", el);
-  const tela = document.createElement("canvas");
-  tela.ariaHidden = "true";
-  const seguinte = document.createElement("button");
-  seguinte.type = "button";
-  seguinte.className = "seguinte";
-  const nomes = abas.map((a) => a.firstChild.textContent);
-  const puxadores = nomes.map((nome, i) => {
-    const p = document.createElement("button");
-    p.type = "button";
-    p.className = `puxador ${i ? "dir" : "esq"}`;
-    p.textContent = nome;
-    p.tabIndex = -1;
-    p.ariaHidden = "true";
-    p.onpointerenter = (e) => (espiando = e.pointerType === "mouse" ? i : -1);
-    p.onpointerleave = () => (espiando = -1);
-    p.onclick = () => trocar(i);
-    return p;
-  });
-  palco.append(...puxadores);
-  palco.after(seguinte);
-  el.append(tela);
-  $(".abas", el).hidden = false;
-
-  let aberta = 0;
-  let pos = 0; // 0 mostra o primeiro painel, 1 o segundo
-  let vel = 0;
-  let mexendo = false;
-  let espiando = -1; // painel sob o mouse na margem
-  let corda = null;
-  let mao = null;
-  let alturas = [0, 0];
-  let passoW = 1;
-  let m = null;
-  let salto = null;
-  const q = {
-    x: 0,
-    y: 0,
-    vx: 0,
-    dir: 1,
-    pisca: 2,
-    pes: [-1.15, -0.45, 0.45, 1.15].map((o) => ({ o, x: 0, y: 0 })),
-    ...aparencia,
-  };
-
-  function medir() {
-    const base = tela.getBoundingClientRect();
-    const eu = el.getBoundingClientRect();
-    const r = abas.map((a) => a.getBoundingClientRect());
-    const p = palco.getBoundingClientRect();
-    const topo = r[0].top - eu.top - 120;
-    const dpr = Math.min(devicePixelRatio, 2);
-    m = {
-      f: innerWidth > 820 ? 200 : 150,
-      dpr,
-      w: base.width,
-      h: 120 + r[0].height + 70,
-      chao: 120,
-      borda: 120 + r[0].height,
-      x: r.map((a) => a.right - base.left - Math.min(52, a.width * 0.25)),
-      esq: p.left - base.left,
-      larg: p.width,
-    };
-    tela.style.top = `${topo}px`;
-    tela.style.height = `${m.h}px`;
-    tela.width = Math.round(m.w * dpr);
-    tela.height = Math.round(m.h * dpr);
-    passoW =
-      p.width + parseFloat(getComputedStyle(palco).getPropertyValue("--vao"));
-    if (!salto) pousar();
-  }
-  function pousar(x = m.x[aberta]) {
-    q.x = x;
-    q.y = m.chao - m.f * 0.215;
-    for (const p of q.pes)
-      Object.assign(p, { x: q.x + p.o * m.f * 0.13, y: m.chao });
-  }
-  function marcar() {
-    abas.forEach((a, i) => {
-      a.ariaSelected = i === aberta;
-      a.tabIndex = i === aberta ? 0 : -1;
-      paineis[i].inert = i !== aberta;
-      paineis[i].classList.toggle("fora", i !== aberta);
-      puxadores[i].hidden = i === aberta && !mexendo;
-    });
-    seguinte.textContent = aberta
-      ? `← ${txt("Ver", "See")} ${nomes[0]}`
-      : `${txt("Ver", "See")} ${nomes[1]} →`;
-  }
-  function posicionar() {
-    const giro = Math.max(-1, Math.min(1, vel * 0.4));
-    for (const i of [0, 1]) {
-      const parado = !mexendo && i === aberta;
-      const x = (i - pos) * passoW;
-      paineis[i].style.transform = parado
-        ? ""
-        : `translateX(${x}px) rotate(${giro}deg)`;
-      // Em telas largas, só 88px de cada lado mostram o painel que está fora.
-      const fora = passoW - palco.clientWidth + 72;
-      paineis[i].style.clipPath = parado
-        ? ""
-        : `inset(0 ${Math.max(0, x - fora)}px 0 ${Math.max(0, -x - fora)}px round 14px)`;
-      // O nome na ponta acompanha o painel e some quando ele entra.
-      const perto = Math.abs(i - pos);
-      puxadores[i].style.transform =
-        `translateX(${(perto - 1) * passoW * (i ? 1 : -1)}px)`;
-      paineis[i].style.setProperty(
-        "--ver",
-        parado ? 1 : Math.max(0, Math.min(1, (1 - perto) * 5 - 0.15)),
-      );
-      puxadores[i].style.opacity = Math.max(0, 1 - (1 - perto) * 7);
-    }
-    if (mexendo)
-      palco.style.height = `${alturas[0] + (alturas[1] - alturas[0]) * Math.max(0, Math.min(1, pos))}px`;
-  }
-  function comecar() {
-    if (mexendo) return;
-    alturas = paineis.map((p) => {
-      p.style.height = "auto";
-      const h = p.offsetHeight;
-      p.style.height = "";
-      return h;
-    });
-    mexendo = true;
-    palco.classList.add("mexendo");
-    marcar();
-  }
-  function parar() {
-    mexendo = false;
-    pos = aberta;
-    vel = 0;
-    palco.classList.remove("mexendo");
-    palco.style.height = "";
-    marcar();
-    posicionar();
-  }
-  function pular() {
-    if (Math.abs(q.x - m.x[aberta]) > 2) salto = { t: 0, de: q.x };
-  }
-  function trocar(n, como = "corda") {
-    if (n === aberta) return;
-    espiando = -1;
-    if (como === "direto" || calmo.matches) {
-      aberta = n;
-      corda = salto = null;
-      parar();
-      if (m) pousar();
-      return;
-    }
-    comecar();
-    aberta = n;
-    marcar();
-    corda = null;
-    if (como === "corda") {
-      // Em cliques seguidos, ela puxa da aba em que já está.
-      const x =
-        Math.abs(q.x - m.x[0]) < Math.abs(q.x - m.x[1]) ? m.x[0] : m.x[1];
-      salto = null;
-      pousar(x);
-      corda = { t: 0, de: pos, para: n, solta: 0, x };
-    }
-    if (!corda) pular();
-  }
-
-  function mover(dt) {
-    if (mao?.ativa) return;
-    let alvo = aberta;
-    if (corda) {
-      corda.t += dt * 1.25;
-      alvo = corda.de + (corda.para - corda.de) * puxada(corda.t);
-      const canto =
-        m.esq + (corda.para - pos) * passoW + (corda.para ? 0 : m.larg);
-      if (!corda.solta && (corda.para ? canto < q.x + 30 : canto > q.x - 30))
-        corda.solta = corda.t;
-      if (corda.t > 0.74) {
-        corda = null;
-        pular();
-      }
-    } else if (espiando === 1 - aberta && !calmo.matches)
-      alvo = aberta + (aberta ? -1 : 1) * (18 / passoW);
-    if (!mexendo && Math.abs(alvo - pos) < 1e-4) return;
-    comecar();
-    vel += ((alvo - pos) * 230 - vel * 25) * dt;
-    pos += vel * dt;
-    if (
-      !corda &&
-      alvo === aberta &&
-      Math.abs(pos - alvo) < 0.0006 &&
-      Math.abs(vel) < 0.01
-    )
-      parar();
-    else posicionar();
-  }
-
-  function desenhar(dt, t) {
-    const { f, chao } = m;
-    const g = tela.getContext("2d");
-    g.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
-    g.clearRect(0, 0, m.w, m.h);
-    let forca = 0;
-    if (corda && !corda.solta) {
-      const lado = corda.para ? 1 : -1;
-      forca = Math.min(
-        1,
-        (puxada(corda.t + 0.05) - puxada(corda.t - 0.05)) * 4,
-      );
-      q.dir = lado;
-      q.x = corda.x - lado * forca * f * 0.09;
-    }
-    if (salto) {
-      salto.t = Math.min(1, salto.t + dt / 0.36);
-      q.x = salto.de + (m.x[aberta] - salto.de) * suave(salto.t);
-      q.dir = Math.sign(m.x[aberta] - salto.de);
-      q.y = chao - f * 0.215 - Math.sin(Math.PI * salto.t) * f * 0.26;
-      for (const p of q.pes)
-        Object.assign(p, { x: q.x + p.o * f * 0.1, y: q.y + f * 0.205 });
-      if (salto.t === 1) {
-        salto = null;
-        pousar();
-      }
-    } else q.y = chao - f * 0.215 + forca * f * 0.05;
-    if ((q.pisca -= dt) < -0.12) q.pisca = 2 + Math.random() * 4;
-
-    if (corda && (!corda.solta || corda.t - corda.solta < 0.12)) {
-      const lado = corda.para ? 1 : -1;
-      const canto =
-        m.esq + (corda.para - pos) * passoW + (corda.para ? 22 : m.larg - 22);
-      const cy = m.borda + 22;
-      const voo = suave(corda.t / 0.16);
-      const ax = q.x + lado * f * 0.1;
-      const ay = q.y + f * 0.03;
-      const fx = ax + (canto - ax) * voo;
-      const fy = ay + (cy - ay) * voo - Math.sin(Math.PI * voo) * 46;
-      g.globalAlpha = corda.solta ? 1 - (corda.t - corda.solta) / 0.12 : 1;
-      g.strokeStyle = "#f2dfb8";
-      g.lineWidth = 3;
-      g.lineCap = "round";
-      g.beginPath();
-      g.moveTo(ax, ay);
-      g.quadraticCurveTo(
-        (ax + fx) / 2,
-        (ay + fy) / 2 + (1 - forca) * 26,
-        fx,
-        fy,
-      );
-      g.stroke();
-      g.beginPath();
-      g.arc(fx, fy, 7, 0, 7);
-      g.stroke();
-      g.globalAlpha = 1;
-    }
-    const r = tela.getBoundingClientRect();
-    const mira = {
-      x: ponteiro.x - r.left,
-      y: ponteiro.y - r.top,
-      t: corda || salto ? -1e9 : ponteiro.t,
-    };
-    criatura(g, t, q, f, "ia", mira);
-  }
-
-  // Arrastar: pela ponta do outro painel ou pela área livre; no toque, pelo painel todo.
-  palco.addEventListener("pointerdown", (e) => {
-    if (e.button || !e.isPrimary) return;
-    const ponta = e.target.closest(".puxador");
-    if (
-      e.pointerType === "mouse"
-        ? !ponta && !paineis.includes(e.target)
-        : e.target.closest(".sala,textarea,select")
-    )
-      return;
-    mao = {
-      id: e.pointerId,
-      x: e.clientX,
-      y: e.clientY,
-      de: pos,
-      ativa: false,
-      ux: e.clientX,
-      ut: e.timeStamp,
-      v: 0,
-    };
-  });
-  addEventListener("pointermove", (e) => {
-    if (!mao || e.pointerId !== mao.id) return;
-    const dx = e.clientX - mao.x;
-    if (!mao.ativa) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - mao.y))
-        return;
-      mao.ativa = true;
-      mao.de = pos;
-      corda = null;
-      comecar();
-      document.body.classList.add("puxando");
-    }
-    let p = mao.de - dx / passoW;
-    if (p < 0) p *= 0.25;
-    if (p > 1) p = 1 + (p - 1) * 0.25;
-    const tempo = Math.max(1, e.timeStamp - mao.ut);
-    mao.v = mao.v * 0.6 + (-(e.clientX - mao.ux) / passoW / tempo) * 1000 * 0.4;
-    mao.ux = e.clientX;
-    mao.ut = e.timeStamp;
-    pos = p;
-    vel = mao.v;
-    posicionar();
-  });
-  const soltar = (e) => {
-    if (!mao || e.pointerId !== mao.id) return;
-    const { ativa, v, ut } = mao;
-    mao = null;
-    if (!ativa) return;
-    espiando = -1;
-    document.body.classList.remove("puxando");
-    // O clique que vem depois do arrasto não deve acionar nada.
-    const engolir = (c) => (c.preventDefault(), c.stopPropagation());
-    addEventListener("click", engolir, { capture: true, once: true });
-    setTimeout(() => removeEventListener("click", engolir, true), 60);
-    const impulso = e.timeStamp - ut < 90 ? v : 0;
-    const n = 1 - aberta;
-    const andou = (pos - aberta) * (n - aberta);
-    const foi =
-      e.type !== "pointercancel" &&
-      (andou > 0.2 || (andou > 0.03 && impulso * (n - aberta) > 0.5));
-    if (foi) trocar(n, "mao");
-    else if (calmo.matches) parar();
-    else if (Math.abs(q.x - m.x[aberta]) > 2) pular();
-  };
-  addEventListener("pointerup", soltar);
-  addEventListener("pointercancel", soltar);
-
-  ligarAbas(el, abas, paineis, seguinte, trocar, () => aberta);
-  vigia.observe(tela);
-  marcar();
-  return {
-    el,
-    paineis,
-    trocar,
-    medir() {
-      medir();
-      posicionar();
-    },
-    quadro(dt, t) {
-      mover(dt);
-      if (visiveis.has(tela)) desenhar(dt, t);
-    },
-  };
-}
 const ponteiro = { x: 0, y: 0, t: -1e9 };
 addEventListener("pointermove", (e) =>
   Object.assign(ponteiro, { x: e.clientX, y: e.clientY, t: performance.now() }),
 );
 document.body.classList.add("com-abas");
-const grupos = [
-  criarTroca($("#aplicativos")),
-  criarGrupo($("#mods"), { cor1: "#f0bf4c", cor2: "#b07f1d", olhos: 2 }),
-];
+const grupos = [criarTroca($("#aplicativos"))];
 /* Subsolo: um túnel sai do nome e liga os cômodos. É refeito quando a página muda de tamanho. */
 const subsolo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 subsolo.setAttribute("class", "subsolo");
@@ -1736,8 +1229,8 @@ const pedras = [
 ];
 // Objetos enterrados, em dois tons do próprio chão.
 const achados = {
-  controle:
-    '<path d="M28 18H72Q92 18 97 48Q102 76 88 78Q78 79 68 62H32Q22 79 12 78Q-2 76 3 48Q8 18 28 18Z"/><path class="r" d="M24 32h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/><circle class="r" cx="70" cy="50" r="5.5"/><circle class="r" cx="81" cy="38" r="5.5"/>',
+  lapis:
+    '<path d="M2 46L26 30H90Q98 30 98 38V54Q98 62 90 62H26Z"/><path class="r" d="M14 38L26 30L31 46L26 62L14 54ZM80 30H87V62H80Z"/>',
   disquete:
     '<path d="M10 6H78L94 22V88Q94 94 88 94H12Q6 94 6 88V12Q6 6 10 6Z"/><path class="r" d="M26 6H68V32H26ZM20 52H80V94H20Z"/><path d="M54 11h8v16h-8zM28 62H72V67H28ZM28 75H60V80H28Z"/>',
   moedas:
@@ -1757,9 +1250,8 @@ function cavar() {
     const r = $(s).getBoundingClientRect();
     return { x: r.left, y: r.top + y0, w: r.width, fim: r.bottom + y0 };
   };
-  const [apps, mods, sobre, contato, terra] = [
+  const [apps, sobre, contato, terra] = [
     "#aplicativos .palco",
-    "#mods .palco",
     ".comodo",
     ".gruta",
     ".terra",
@@ -1792,8 +1284,12 @@ function cavar() {
   // Ponto de partida: a cauda do g, ou uma toca quando o texto ocupa a largura toda.
   const g = letras[6];
   const xg = g.x + g.w / 2;
-  const topoAbas = (s) => cx(`${s} .abas`).y;
-  const chegaApps = estreita ? topoAbas("#aplicativos") + 20 : apps.y;
+  // O túnel desce entre o título e as abas. Sem espaço ali, some atrás delas.
+  const abas = cx("#aplicativos .abas");
+  const titulo = cx("#aplicativos h2");
+  const xApps = abas.x - l * 1.3;
+  const cabe = !estreita && xApps - l > titulo.x + titulo.w;
+  const chegaApps = cabe ? apps.y : abas.y + 20;
   let guarita = "";
   if (celular) {
     tunel(beira, terra.fim - 14, beira, chegaApps, false, false);
@@ -1807,24 +1303,16 @@ function cavar() {
     tunel(
       xg,
       chao + fs * 0.3,
-      estreita ? beira : W * 0.55,
+      estreita ? beira : cabe ? xApps : W * 0.55,
       chegaApps,
       false,
-      !estreita,
+      cabe,
     );
   }
   tunel(
     celular ? beira : W * 0.74,
     apps.fim,
-    estreita ? beira : W * 0.545,
-    estreita ? topoAbas("#mods") + 20 : mods.y,
-    true,
-    !estreita,
-  );
-  tunel(
     celular ? beira : W * 0.36,
-    mods.fim,
-    celular ? beira : W * 0.62,
     sobre.y,
   );
   tunel(celular ? W * 0.72 : W * 0.7, sobre.fim, W * 0.5, contato.y);
@@ -1846,30 +1334,20 @@ function cavar() {
     por(0.012, apps.y + 250, 92, p(0, 80));
     por(0.99, apps.y + 420, 84, p(1, 95));
   }
-  const v1 = mods.y - apps.fim;
-  por(
-    celular ? 0.2 : 0.88,
-    apps.fim + (celular ? 96 : v1 * 0.33),
-    104,
-    a("controle", 13),
-  );
-  por(celular ? 0.6 : 0.43, apps.fim + (celular ? 104 : 92), 21, toca);
-  if (!celular) {
-    por(0.3, apps.fim + 62, 108, p(1, -6));
-    por(0.02, apps.fim + 118, 76, p(2, 14));
-    por(0.645, apps.fim + v1 * 0.22, 50, p(2, 8));
-  }
+  const v1 = sobre.y - apps.fim;
   por(
     celular ? 0.24 : 0.14,
-    mods.fim + (celular ? 92 : 130),
+    apps.fim + (celular ? 92 : 130),
     72,
     a("disquete", -11),
   );
-  por(0.52, mods.fim + (celular ? 100 : 62), 74, p(0, 10));
+  por(celular ? 0.6 : 0.62, apps.fim + (celular ? 104 : v1 * 0.8), 21, toca);
   if (!celular) {
-    por(0.79, mods.fim + 110, 24, toca);
-    por(0.91, mods.fim + 66, 112, p(1, -9));
-    por(0.985, mods.fim + 190, 70, p(2, 20));
+    por(0.88, apps.fim + v1 * 0.45, 100, a("lapis", 24));
+    por(0.3, apps.fim + 62, 108, p(1, -6));
+    por(0.02, apps.fim + 190, 76, p(2, 14));
+    por(0.47, apps.fim + 48, 50, p(2, 8));
+    por(0.985, apps.fim + v1 * 0.85, 84, p(0, 20));
   }
   por(
     celular ? 0.2 : 0.19,
@@ -2050,8 +1528,6 @@ mudarHora(
         ? "tarde"
         : "anoitecer",
 );
-mostrarOsp();
-mudarQuem("ia");
 mudarModo(modo);
 mostrarHoras();
 mostrarFinancas();

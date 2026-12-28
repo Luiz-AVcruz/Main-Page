@@ -45,8 +45,8 @@
           >English</a
         >
         <nav aria-label="Nesta página">
-          <a href="#aplicativos">Aplicativos</a><a href="#mods">Mods</a
-          ><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a>
+          <a href="#aplicativos">Aplicativos</a><a href="#sobre">Sobre mim</a
+          ><a href="#contato">Contato</a>
         </nav>
       </header>
       <h1>Luiz Augusto</h1>
@@ -114,7 +114,14 @@
               id="a-financas"
               aria-controls="financas"
             >
-              Finanças<small>Gastos divididos</small>
+              Finanças<small>Gastos divididos</small></button
+            ><button
+              type="button"
+              role="tab"
+              id="a-notas"
+              aria-controls="notas"
+            >
+              Notas<small>Texto e áudio</small>
             </button>
           </div>
         </div>
@@ -248,137 +255,126 @@
               </div>
             </div>
           </section>
-        </div>
-      </div>
-      <div class="grupo" id="mods">
-        <div class="cabeca">
-          <div>
-            <h2>Mods para jogos</h2>
-            <p>Mod é um recurso extra criado para um jogo pronto.</p>
-          </div>
-          <div class="abas" role="tablist" aria-label="Mods para jogos" hidden>
-            <button type="button" role="tab" id="a-osp" aria-controls="osp">
-              Open Session Panel<small>Para o jogo Teardown</small>
-            </button>
-            <button type="button" role="tab" id="a-repo" aria-controls="repo">
-              Control R.E.P.O.<small>Para o jogo R.E.P.O.</small>
-            </button>
-          </div>
-        </div>
-        <div class="palco">
-          <section id="osp" class="obra guiada" aria-labelledby="t-osp">
-            <div class="texto">
-              <h3 id="t-osp">Open Session Panel</h3>
-              <p class="tipo">Mod para Teardown</p>
-              <p>
-                Quem abre a partida escolhe um cargo para cada amigo, e o cargo
-                define o que ele pode fazer.
-              </p>
-              <p class="links">
-                <a
-                  class="botao"
-                  href="https://github.com/Luiz-AVcruz/Open-Session-Panel-OSP"
-                  aria-label="Ver código do Open Session Panel no GitHub"
-                  ><svg class="icone" aria-hidden="true">
-                    <use href="#i-github" /></svg
-                  >Ver código</a
-                ><span>Lua</span>
-              </p>
-            </div>
-            <div class="janela o-app">
-              <div class="topo">
-                <b>Open Session Panel</b><span>Partida de exemplo</span>
-              </div>
-              <div class="o-lado">
-                <fieldset class="o-jogadores">
-                  <legend>Jogadores</legend>
-                </fieldset>
-                <label for="cargo">Cargo de <span data-o="nome"></span></label>
-                <select id="cargo"></select>
-              </div>
-              <div class="o-perms">
-                <h4>Permissões em <span data-o="cargo"></span></h4>
-                <ul></ul>
-              </div>
-            </div>
-            <div class="guia" data-guia="osp">
-              <p>
-                Três amigos entraram na sua partida. Por enquanto, nenhum deles
-                pode mudar nada.
-              </p>
-              <ol>
-                <li data-n="1">
-                  <b>Dê a Ana o cargo de Ajudante</b
-                  ><span
-                    >Ana já pode curar e trazer outros jogadores. Congelar e
-                    voar, por exemplo, continuam bloqueados.</span
-                  >
-                </li>
-                <li data-n="2">
-                  <b>Veja o que Caio pode fazer</b
-                  ><span>Caio continua convidado, com tudo bloqueado.</span>
-                </li>
-                <li data-n="3">
-                  <b>Libere a chuva para convidados</b
-                  ><span
-                    >A mudança vale para o cargo inteiro. Bruno também é
-                    convidado e ganhou a mesma permissão.</span
-                  >
-                </li>
-              </ol>
-              <button type="button"></button>
-            </div>
-          </section>
 
-          <section id="repo" class="obra livre" aria-labelledby="t-repo">
+          <section id="notas" class="obra livre" aria-labelledby="t-notas">
             <div class="texto">
-              <h3 id="t-repo">Control R.E.P.O.</h3>
-              <p class="tipo">Mod para R.E.P.O.</p>
+              <h3 id="t-notas">Notas</h3>
+              <p class="tipo">Protótipo para Linux</p>
               <p>
-                Neste jogo, as pessoas fogem de monstros que o computador
-                controla. O mod deixa uma delas controlar um monstro e perseguir
-                os amigos.
+                Ambiente de estudo em que texto, desenho e áudio ficam na mesma
+                página. O que você ouve e o que você risca continuam ligados ao
+                texto, mesmo quando ele muda.
               </p>
-              <p>
-                O jogo não oferece essa opção. O mod entra no lugar das decisões
-                do computador com a partida em andamento, e depois devolve o
-                monstro.
+              <p class="teste">
+                Toque os dois sons, edite um parágrafo ou desenhe por cima com a
+                caneta.
               </p>
               <p class="links">
                 <a
                   class="botao"
-                  href="https://github.com/Luiz-AVcruz/Control-REPO"
-                  aria-label="Ver código do Control R.E.P.O. no GitHub"
+                  href="https://github.com/Luiz-AVcruz/notas"
+                  aria-label="Ver código do Notas no GitHub"
                   ><svg class="icone" aria-hidden="true">
                     <use href="#i-github" /></svg
                   >Ver código</a
-                ><span>C#, BepInEx, .NET</span>
+                ><span>TypeScript, Rust</span>
               </p>
             </div>
-            <div class="janela r-app">
+            <div class="janela n-app">
               <div class="topo">
-                <b>Control R.E.P.O.</b><span>Ilustração do mod</span>
+                <b
+                  ><img
+                    src="assets/notas-icon.png"
+                    alt=""
+                    width="26"
+                    height="26"
+                  />Notas</b
+                ><span>Página de exemplo, com som</span>
               </div>
-              <fieldset class="r-quem">
-                <legend>Quem controla o monstro?</legend>
-                <label
-                  ><input type="radio" name="quem" value="ia" checked /><span
-                    >O computador</span
-                  ></label
+              <div class="n-barra" role="group" aria-label="Ferramentas">
+                <button type="button" data-n="texto" aria-pressed="true">
+                  Texto</button
+                ><button type="button" data-n="caneta" aria-pressed="false">
+                  Caneta</button
+                ><button type="button" data-n="desfazer">Desfazer traço</button>
+              </div>
+              <div class="n-folha">
+                <h4>Ataque da nota</h4>
+                <p data-texto>
+                  O envelope descreve como o volume muda desde o toque até a
+                  nota sumir. Aqui interessa só o <strong>ataque</strong>, o
+                  tempo até o volume chegar ao pico.
+                </p>
+                <div
+                  class="n-grafico"
+                  role="img"
+                  aria-label="Gráfico do volume ao longo do tempo. Em azul, o ataque de 5 ms sobe de uma vez. Em vermelho, o de 300 ms sobe devagar."
                 >
-                <label
-                  ><input type="radio" name="quem" value="voce" /><span
-                    >Você</span
-                  ></label
-                >
-              </fieldset>
-              <canvas
-                class="sala"
-                tabindex="0"
-                role="img"
-                aria-label="Sala com um monstro e dois amigos. Com Você marcado, as setas movem o monstro."
-              ></canvas>
-              <p class="r-dica" role="status"></p>
+                  <svg
+                    viewBox="0 0 600 230"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path class="eixo" d="M6 4V226H596" />
+                    <path class="rapido" d="M6 224L14 14L82 98H434L550 224" />
+                    <path
+                      class="lento"
+                      d="M6 224L192 14L262 98H434L550 224"
+                    /></svg
+                  ><span class="rapido" aria-hidden="true">5 ms</span
+                  ><span class="lento" aria-hidden="true">300 ms</span
+                  ><span class="eixo" aria-hidden="true">tempo</span>
+                </div>
+                <div class="n-sons">
+                  <div class="n-som" data-ataque="0.005">
+                    <h5>Rápido, 5 ms</h5>
+                    <div class="n-audio">
+                      <button
+                        type="button"
+                        class="n-tocar"
+                        aria-label="Tocar o som de ataque rápido"
+                      ></button>
+                      <div class="n-onda" aria-hidden="true"></div>
+                    </div>
+                    <div class="n-ligado">
+                      <button
+                        type="button"
+                        class="n-momento"
+                        aria-label="Tocar a partir deste parágrafo: ataque rápido"
+                      >
+                        0:00
+                      </button>
+                      <p data-texto>
+                        O som entra de uma vez. Bom para baixo e percussão.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="n-som" data-ataque="0.3">
+                    <h5>Lento, 300 ms</h5>
+                    <div class="n-audio">
+                      <button
+                        type="button"
+                        class="n-tocar"
+                        aria-label="Tocar o som de ataque lento"
+                      ></button>
+                      <div class="n-onda" aria-hidden="true"></div>
+                    </div>
+                    <div class="n-ligado">
+                      <button
+                        type="button"
+                        class="n-momento"
+                        aria-label="Tocar a partir deste parágrafo: ataque lento"
+                      >
+                        0:00
+                      </button>
+                      <p data-texto>
+                        O som cresce aos poucos e parece tocado com arco.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <canvas aria-hidden="true"></canvas>
+              </div>
             </div>
           </section>
         </div>
@@ -392,12 +388,8 @@
             <p>
               Uso Linux e gosto de adaptar as ferramentas do dia a dia. Às vezes
               acabo criando as minhas, como o Horas, para acompanhar o tempo que
-              dedico aos estudos, e o Finanças, para organizar minhas despesas.
-            </p>
-            <p>
-              Comecei a fazer mods para resolver problemas que apareciam nas
-              partidas com amigos. Gosto de voltar ao jogo com eles e ver se a
-              mudança ajudou.
+              dedico aos estudos, o Finanças, para organizar minhas despesas, e
+              o Notas, para juntar texto, desenho e áudio na mesma página.
             </p>
             <p>
               Além do desenvolvimento e do suporte, também trabalhei com testes
@@ -411,11 +403,7 @@
             </div>
             <div>
               <dt>Aplicativos</dt>
-              <dd>TypeScript, Python, Tauri e SQLite</dd>
-            </div>
-            <div>
-              <dt>Mods</dt>
-              <dd>C#, .NET, BepInEx e Lua</dd>
+              <dd>TypeScript, Python, Rust, Tauri e SQLite</dd>
             </div>
           </dl>
         </div>

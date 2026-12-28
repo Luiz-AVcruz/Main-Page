@@ -1,5 +1,16 @@
 /* Cantarell, sob a SIL Open Font License: assets/Cantarell-OFL.txt */
 @font-face {
+  font-family: Quattro;
+  src: url("assets/Quattro.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Quattro;
+  font-weight: 700;
+  src: url("assets/Quattro-Bold.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: Cantarell;
   src: url("assets/Cantarell.woff2") format("woff2");
   font-weight: 100 800;
@@ -379,9 +390,6 @@ h2 {
   grid-area: 1/2/3/3;
   align-self: start;
 }
-.guia {
-  grid-column: 1;
-}
 .texto h3 {
   font-size: clamp(30px, 3.4vw, 54px);
   font-weight: 800;
@@ -398,61 +406,6 @@ h2 {
 .texto .links {
   margin-top: 8px;
 }
-#repo .texto .tipo ~ p + p:not(.links) {
-  margin-top: 12px;
-}
-.guia {
-  max-width: 34em;
-}
-.guia > p {
-  padding-top: 20px;
-  border-top: 1px solid;
-}
-.guia ol {
-  list-style: none;
-  margin: 16px 0 18px;
-  padding: 0;
-}
-.guia li {
-  position: relative;
-  padding: 6px 0 6px 44px;
-  min-height: 40px;
-}
-.guia li::before {
-  content: attr(data-n);
-  position: absolute;
-  left: 0;
-  top: 5px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 16px;
-}
-.guia li b {
-  font-weight: 400;
-}
-.guia li span {
-  display: none;
-}
-.guia li.agora b {
-  font-weight: 800;
-}
-.guia li.agora::before {
-  background: var(--bicho);
-  border-color: var(--bicho);
-  color: #2a0f07;
-}
-.guia li.feito::before {
-  content: "✓";
-}
-.guia li.feito span {
-  display: block;
-}
-.guia button,
 .ver {
   border: 0;
   border-radius: 10px;
@@ -460,13 +413,6 @@ h2 {
   color: #2a0f07;
   font-weight: 800;
   padding: 11px 20px;
-}
-.guia button:hover {
-  background: #ff7d57;
-}
-.aqui {
-  outline: 3px solid var(--bicho) !important;
-  outline-offset: 3px;
 }
 .janela {
   border-radius: 12px;
@@ -520,16 +466,6 @@ h2 {
   --barra: #ece8da;
   --barra-t: #43463a;
   --barra-l: #d8d3c4;
-}
-.o-app {
-  --barra: #262d36;
-  --barra-t: #dfe4e8;
-  --barra-l: #6fc0d8;
-}
-.r-app {
-  --barra: #3a3120;
-  --barra-t: #f6ead3;
-  --barra-l: #7a6438;
 }
 .h-app {
   background: #f3efe4;
@@ -809,142 +745,199 @@ h2 {
   width: 100%;
 }
 
-.o-app {
-  background: #1c2128;
-  color: #e6e9ec;
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-  gap: 20px 24px;
-  padding-bottom: 16px;
-  font-family: "Open Sans", sans-serif;
+.n-app {
+  --barra: #f2f1ef;
+  --barra-t: #4b4843;
+  --barra-l: #dcdad6;
+  background: #fff;
+  color: #23211f;
+  font-family: "Fira Sans", "Noto Sans", sans-serif;
 }
-.o-app .topo {
-  grid-column: 1/-1;
-}
-.o-lado {
-  padding-left: 20px;
-}
-.o-perms {
-  padding-right: 20px;
-}
-.o-app legend,
-.o-app h4,
-.o-lado > label {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  display: block;
-}
-.o-jogadores label {
-  display: block;
-  border-top: 1px solid #3a424c;
-}
-.o-jogadores label > span {
-  display: block;
-  padding: 8px 10px;
-  border-left: 3px solid transparent;
-}
-.o-jogadores small {
-  display: block;
-  font-size: 14px;
-  color: #aab3bc;
-}
-.o-jogadores input:checked + span {
-  background: #2a313a;
-  border-color: #6fc0d8;
-}
-.o-lado > label {
-  margin-top: 22px;
-}
-.janela.o-app select,
-.janela.o-app button {
-  background: #262c34;
-  border-color: #4d5660;
-  color: inherit;
-  border-radius: 0;
-  font: inherit;
-}
-.o-app select {
-  width: 100%;
-}
-.janela.o-app button {
-  min-height: 30px;
-  padding: 2px 10px;
-  width: 10.2em;
-  text-align: left;
-}
-.janela.o-app button:hover,
-.o-app select:hover {
-  border-color: #6fc0d8;
-}
-.o-perms li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 0;
-  border-top: 1px solid #3a424c;
-}
-.janela.o-app [data-v="0"] {
-  color: #f0a48d;
-}
-.janela.o-app [data-v="2"] {
-  color: #8fd6ea;
-}
-
-.r-app {
-  background: #2b2419;
-  color: #f6ead3;
-}
-.r-quem {
+.n-barra {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
-  padding: 18px 20px;
+  gap: 6px;
+  padding: 8px clamp(14px, 2vw, 28px);
+  background: #f2f1ef;
+  border-bottom: 1px solid #dcdad6;
 }
-.r-quem legend {
-  float: left;
-  width: 100%;
-  font-size: 18px;
+.janela.n-app button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: inherit;
+}
+.janela.n-app button:hover {
+  background: #1e1c181a;
+}
+.janela.n-app .n-barra [aria-pressed="true"] {
+  background: #fff;
+  border-color: #cbc8c3;
+  font-weight: 700;
+}
+.n-barra [data-n="desfazer"] {
+  margin-left: auto;
+}
+.n-barra :disabled {
+  opacity: 0.5;
+}
+.n-folha {
+  position: relative;
+  padding: 24px clamp(16px, 4vw, 56px) 30px;
+  font-family: Quattro, monospace;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.n-app h4 {
+  font-size: 27px;
   font-weight: 700;
   margin-bottom: 10px;
 }
-.r-quem label {
-  flex: 1;
+.n-app h5 {
+  margin: 0 0 4px;
+  font-size: 16px;
 }
-.r-quem label span {
-  display: block;
-  text-align: center;
-  padding: 12px;
-  font-size: 18px;
-  font-weight: 700;
-  border: 2px solid #7a6438;
-}
-.r-quem label:first-of-type span {
-  border-radius: 10px 0 0 10px;
-  border-right: 0;
-}
-.r-quem label:last-of-type span {
-  border-radius: 0 10px 10px 0;
-}
-.r-quem input:checked + span {
-  background: var(--bicho);
-  border-color: var(--bicho);
-  color: #2a0f07;
-}
-.sala {
-  display: block;
+.n-folha > canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 120/62;
-  touch-action: manipulation;
+  height: 100%;
+  pointer-events: none;
 }
-.voce .sala {
+.riscando .n-folha > canvas {
+  pointer-events: auto;
   cursor: crosshair;
+  touch-action: none;
 }
-.r-dica {
-  padding: 14px 20px 18px;
-  font-size: 17px;
-  min-height: 3.2em;
+.n-folha [data-texto] {
+  border-radius: 3px;
+  cursor: text;
+}
+.n-folha [data-texto]:focus {
+  outline: 2px solid #1b53a1;
+  outline-offset: 4px;
+}
+.n-grafico {
+  position: relative;
+  height: clamp(130px, 13vw, 180px);
+  margin: 18px 0 30px;
+  color: #66635e;
+}
+.n-grafico svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.n-grafico path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.n-grafico path.eixo {
+  stroke-width: 1;
+}
+.n-app .rapido {
+  color: #1b53a1;
+}
+.n-app .lento {
+  color: #b3261e;
+}
+.n-grafico span {
+  position: absolute;
+  line-height: 1;
+}
+.n-grafico span.rapido {
+  left: 5%;
+  top: 4%;
+}
+.n-grafico span.lento {
+  left: 35%;
+  top: 4%;
+}
+.n-grafico span.eixo {
+  right: 0;
+  top: calc(100% + 6px);
+}
+.n-sons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px clamp(20px, 3vw, 40px);
+}
+.n-som {
+  --som: #1b53a1;
+}
+.n-som + .n-som {
+  --som: #b3261e;
+}
+.n-audio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--som), #fff 88%);
+}
+.janela.n-app .n-tocar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.n-tocar::before {
+  content: "";
+  width: 15px;
+  height: 17px;
+  background: var(--som);
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+.tocando .n-tocar::before {
+  width: 14px;
+  height: 14px;
+  clip-path: none;
+}
+.n-onda {
+  position: relative;
+  flex: 1;
+  height: 42px;
+  cursor: pointer;
+}
+.n-onda svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+}
+.n-onda svg + svg {
+  opacity: 1;
+  clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0);
+}
+.n-onda path {
+  stroke: var(--som);
+  stroke-width: 0.6;
+}
+.n-ligado {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+}
+.janela.n-app .n-momento {
+  flex: none;
+  min-height: 28px;
+  padding: 0 5px;
+  font:
+    700 14px/1.6 Quattro,
+    monospace;
+  color: var(--som);
+}
+.tocando .n-ligado p {
+  background: color-mix(in srgb, var(--som), #fff 88%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--som), #fff 88%);
 }
 
 /* grupos: a aba aberta e o painel dela têm a mesma superfície; o outro painel espera na margem */
@@ -975,12 +968,9 @@ main {
 .cabeca > div:first-child {
   padding-bottom: 26px;
 }
-.grupo .cabeca p {
-  margin-top: 10px;
-}
 .abas {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, auto));
+  grid-template-columns: repeat(3, minmax(0, auto));
   gap: 6px;
 }
 .abas button {
@@ -1027,13 +1017,6 @@ main {
   position: relative;
   touch-action: pan-y pinch-zoom;
 }
-.com-abas #mods .obra {
-  cursor: grab;
-}
-.com-abas #mods .obra > * {
-  cursor: auto;
-  opacity: var(--ver, 1);
-}
 .com-abas .obra:last-of-type {
   border-top-right-radius: 0;
 }
@@ -1049,40 +1032,8 @@ main {
 .mexendo .obra {
   will-change: transform;
 }
-.puxando,
-.puxando * {
-  cursor: grabbing !important;
-  user-select: none;
-}
-.puxador {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: min(var(--m) - var(--vao), 72px);
-  z-index: 2;
-  border: 0;
-  background: none;
-  padding: 26px 0;
-  cursor: grab;
-  touch-action: pan-y pinch-zoom;
-  font-weight: 800;
-  font-size: 20px;
-  writing-mode: vertical-rl;
-  text-align: left;
-  display: flex;
-  align-items: center;
-}
-.puxador.dir {
-  left: calc(100% + var(--vao));
-}
-.puxador.esq {
-  right: calc(100% + var(--vao));
-}
-.puxador:hover {
-  color: #ffb199;
-}
 /* aplicativos: o painel que entra é recortado por cima do outro */
-.com-abas #aplicativos .palco:not(.mexendo) > .fora {
+.com-abas .fora:not(.entrando, .saindo) {
   visibility: hidden;
 }
 .palco > .entrando {
@@ -1115,13 +1066,6 @@ main {
 .texto .teste {
   margin-top: 14px;
   font-weight: 700;
-}
-.grupo > canvas {
-  position: absolute;
-  left: calc(-1 * var(--m));
-  width: calc(100% + 2 * var(--m));
-  pointer-events: none;
-  z-index: 3;
 }
 .seguinte {
   border: 0;
@@ -1183,7 +1127,7 @@ footer {
   border-radius: clamp(28px, 7vw, 110px) clamp(28px, 7vw, 110px) 0 0;
   overflow: clip;
 }
-/* placas penduradas no teto pela mesma corda que a criatura dos mods usa */
+/* placas penduradas no teto pela mesma corda que as criaturas usam */
 .placas {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1351,11 +1295,8 @@ footer {
 @media (max-width: 1080px) {
   .abas {
     width: 100%;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-top: 24px;
-  }
-  #mods .abas {
-    margin-top: 80px;
   }
   .cabeca > div:first-child {
     padding-bottom: 0;
@@ -1376,56 +1317,22 @@ footer {
     order: 0;
   }
   .texto,
-  .guia,
   .obra .janela {
     max-width: 760px;
   }
   .livre .texto .links {
     padding-top: 14px;
   }
-  .guia {
-    order: 1;
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    background: var(--mesa);
-    padding-bottom: 14px;
-    width: 100%;
-  }
-  .guia ol {
-    margin: 10px 0;
-  }
-  .guia li {
-    display: none;
-  }
-  .guia li.agora,
-  .guia li.ultimo {
-    display: block;
-  }
-  .guia.andando > p {
-    display: none;
-  }
-  .guia.andando ol {
-    border-top: 1px solid;
-    padding-top: 8px;
-    margin-top: 0;
-  }
 }
 @media (max-width: 820px) {
   :root {
     --vao: 9px;
-  }
-  .puxador {
-    display: none;
   }
   .palco .obra {
     padding: 22px 16px;
   }
   .cabeca {
     padding-top: 20px;
-  }
-  .grupo .cabeca p {
-    max-width: 16em;
   }
   .abas button {
     min-width: 0;
@@ -1494,15 +1401,12 @@ footer {
     justify-content: space-between;
     column-gap: 10px;
   }
-  .o-app {
+  .h-corpo,
+  .n-sons {
     grid-template-columns: minmax(0, 1fr);
   }
-  .o-lado,
-  .o-perms {
-    padding-inline: 14px;
-  }
-  .h-corpo {
-    grid-template-columns: minmax(0, 1fr);
+  .janela .n-barra button {
+    padding-inline: 9px;
   }
   .digitos {
     font-size: 15vw;
@@ -1570,16 +1474,6 @@ footer {
   }
 }
 @media (max-width: 1080px) {
-  .guia {
-    box-shadow: 0 0 0 2px var(--mesa);
-  }
 }
 @media (max-width: 560px) {
-  .r-quem {
-    padding-inline: 12px;
-  }
-  .r-quem label span {
-    font-size: 16px;
-    padding: 11px 2px;
-  }
 }
