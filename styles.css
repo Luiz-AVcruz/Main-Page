@@ -6,7 +6,9 @@
   font-display: swap;
 }
 :root {
-  --m: clamp(18px, 5.4vw, 88px);
+  /* A margem cresce em telas largas para o conteúdo parar em 1400px, ou 62% da tela. */
+  --m: max(clamp(18px, 5.4vw, 88px), (100vw - max(1400px, 62vw)) / 2);
+  --largura: calc(100vw - 2 * var(--m));
   --bicho: #f4683f;
   font:
     18px/1.5 Cantarell,
@@ -172,7 +174,7 @@ nav a:hover {
 h1 {
   position: relative;
   z-index: 2;
-  font-size: 15.15vw;
+  font-size: min(15.15vw, var(--largura) * 0.168);
   font-weight: 800;
   line-height: 1;
   white-space: nowrap;
@@ -1056,7 +1058,7 @@ main {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: calc(var(--m) - var(--vao));
+  width: min(var(--m) - var(--vao), 72px);
   z-index: 2;
   border: 0;
   background: none;
@@ -1273,7 +1275,7 @@ footer {
   display: block;
   width: fit-content;
   margin-inline: auto;
-  font-size: 6.5vw;
+  font-size: min(6.5vw, var(--largura) * 0.0722);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
