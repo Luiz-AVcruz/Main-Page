@@ -2,6 +2,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 const raiz = document.documentElement;
+const ingles = raiz.lang === "en";
+const txt = (pt, en) => (ingles ? en : pt);
 
 /* Nome: cada letra guarda o contorno de cima, por onde a criatura anda. */
 const h1 = $("h1");
@@ -352,8 +354,8 @@ function mudarModo(novo) {
   teclas.clear();
   const manual = modo === "manual";
   botaoPosse.firstElementChild.textContent = manual
-    ? "Devolver à IA"
-    : "Brincar com a criatura";
+    ? txt("Devolver à IA", "Give it back to the AI")
+    : txt("Brincar com a criatura", "Play as the creature");
   $(".posse .direcao").hidden = $(".dica").hidden = !manual;
   if (manual && h1.getBoundingClientRect().bottom < fs * 0.6)
     inicio.scrollIntoView();
@@ -433,28 +435,28 @@ function mudarHora(h) {
 
 /* Open Session Panel: cargos e valores padrão do mod. 0 bloqueado, 1 apenas em si, 2 qualquer jogador. */
 const permissoes = [
-  ["heal", "Curar", 1],
-  ["respawn", "Reaparecer", 1],
-  ["bring", "Trazer jogador", 1],
-  ["freeze", "Congelar", 1],
-  ["fly", "Voar", 1],
-  ["speed", "Mudar a velocidade", 1],
-  ["tools", "Liberar ferramentas", 1],
-  ["announce", "Enviar anúncios", 0],
-  ["rain", "Mudar a chuva", 0],
+  ["heal", txt("Curar", "Heal"), 1],
+  ["respawn", txt("Reaparecer", "Respawn"), 1],
+  ["bring", txt("Trazer jogador", "Bring player"), 1],
+  ["freeze", txt("Congelar", "Freeze"), 1],
+  ["fly", txt("Voar", "Fly"), 1],
+  ["speed", txt("Mudar a velocidade", "Change speed"), 1],
+  ["tools", txt("Liberar ferramentas", "Allow tools"), 1],
+  ["announce", txt("Enviar anúncios", "Send announcements"), 0],
+  ["rain", txt("Mudar a chuva", "Change the rain"), 0],
 ];
 const cargos = {
-  guest: { nome: "Convidado", v: {} },
+  guest: { nome: txt("Convidado", "Guest"), v: {} },
   self: {
-    nome: "Apenas em si",
+    nome: txt("Apenas em si", "Self only"),
     v: { heal: 1, respawn: 1, fly: 1, speed: 1, tools: 1 },
   },
   helper: {
-    nome: "Ajudante",
+    nome: txt("Ajudante", "Helper"),
     v: { heal: 2, respawn: 2, bring: 2, announce: 2 },
   },
   moderator: {
-    nome: "Moderador",
+    nome: txt("Moderador", "Moderator"),
     v: {
       heal: 2,
       respawn: 2,
@@ -466,7 +468,7 @@ const cargos = {
     },
   },
   admin: {
-    nome: "Administrador",
+    nome: txt("Administrador", "Administrator"),
     v: Object.fromEntries(permissoes.map((p) => [p[0], 2])),
   },
 };
@@ -519,11 +521,13 @@ function mostrarOsp() {
     const v = c.v[id] ?? 0;
     botao.dataset.v = v;
     botao.textContent = [
-      "Bloqueado",
-      "Apenas em si",
-      alvo ? "Qualquer jogador" : "Permitido",
+      txt("Bloqueado", "Blocked"),
+      txt("Apenas em si", "Self only"),
+      alvo
+        ? txt("Qualquer jogador", "Any player")
+        : txt("Permitido", "Allowed"),
     ][v];
-    botao.ariaLabel = `${nome}: ${botao.textContent}. Alterar`;
+    botao.ariaLabel = `${nome}: ${botao.textContent}. ${txt("Alterar", "Change")}`;
   }
 }
 
@@ -554,13 +558,25 @@ function andar(e, x, y, passo) {
 }
 function contar() {
   if (quem === "ia")
-    dica.textContent = "O monstro age sozinho. Escolha “Você” para assumir.";
+    dica.textContent = txt(
+      "O monstro age sozinho. Escolha “Você” para assumir.",
+      "The monster acts on its own. Choose “You” to take over.",
+    );
   else if (!pegos)
     dica.textContent = toque.matches
-      ? "Agora ele obedece a você. Toque na sala para levá-lo até os amigos."
-      : "Agora ele obedece a você. Mova o mouse pela sala e alcance os amigos.";
+      ? txt(
+          "Agora ele obedece a você. Toque na sala para levá-lo até os amigos.",
+          "Now it obeys you. Tap the room to lead it to the friends.",
+        )
+      : txt(
+          "Agora ele obedece a você. Mova o mouse pela sala e alcance os amigos.",
+          "Now it obeys you. Move the mouse around the room and catch the friends.",
+        );
   else
-    dica.textContent = `Você alcançou ${pegos} ${pegos === 1 ? "vez" : "vezes"}. Escolha “O computador” para devolver o monstro.`;
+    dica.textContent = txt(
+      `Você alcançou ${pegos} ${pegos === 1 ? "vez" : "vezes"}. Escolha “O computador” para devolver o monstro.`,
+      `You caught them ${pegos} ${pegos === 1 ? "time" : "times"}. Choose “The computer” to hand the monster back.`,
+    );
 }
 function mudarQuem(q) {
   quem = q;
@@ -711,7 +727,11 @@ function desenharSala(t) {
     olho(a.x - 1.6 + tremor, a.y - 1.4, 1.35, dx, dy);
     olho(a.x + 1.6 + tremor, a.y - 1.4, 1.35, dx, dy);
     g.fillStyle = "#fff6e6";
-    g.fillText(a.pego ? `${a.nome}: “Ai!”` : a.nome, a.x, a.y - 6.6);
+    g.fillText(
+      a.pego ? `${a.nome}: ${txt("“Ai!”", "“Ouch!”")}` : a.nome,
+      a.x,
+      a.y - 6.6,
+    );
   }
   sombra(monstro, 6.4);
   g.strokeStyle = g.fillStyle = cor1;
@@ -732,7 +752,7 @@ function desenharSala(t) {
   olho(monstro.x + monstro.dir * 1.8, monstro.y - 0.6, 3.3, monstro.dir, 0);
   g.fillStyle = "#fff6e6";
   g.fillText(
-    quem === "voce" ? "Você" : "Computador",
+    quem === "voce" ? txt("Você", "You") : txt("Computador", "Computer"),
     monstro.x,
     monstro.y - 9.4,
   );
@@ -741,27 +761,35 @@ function desenharSala(t) {
 /* Horas */
 const materias = [
   {
-    nome: "Programação",
-    ex: "Escrever testes para o leitor de arquivos",
+    nome: txt("Programação", "Programming"),
+    ex: txt(
+      "Escrever testes para o leitor de arquivos",
+      "Write tests for the file reader",
+    ),
     min: 34,
     meta: 60,
   },
   {
-    nome: "Banco de dados",
-    ex: "Normalizar a tabela de pedidos",
+    nome: txt("Banco de dados", "Databases"),
+    ex: txt("Normalizar a tabela de pedidos", "Normalize the orders table"),
     min: 18,
     meta: 45,
   },
-  { nome: "Inglês", ex: "Resumir o capítulo 4", min: 25, meta: 30 },
+  {
+    nome: txt("Inglês", "English"),
+    ex: txt("Resumir o capítulo 4", "Summarize chapter 4"),
+    min: 25,
+    meta: 30,
+  },
 ];
 const semana = [
-  ["seg", 95],
-  ["ter", 60],
-  ["qua", 125],
-  ["qui", 45],
-  ["sex", 0],
-  ["sáb", 0],
-  ["dom", 0],
+  [txt("seg", "Mon"), 95],
+  [txt("ter", "Tue"), 60],
+  [txt("qua", "Wed"), 125],
+  [txt("qui", "Thu"), 45],
+  [txt("sex", "Fri"), 0],
+  [txt("sáb", "Sat"), 0],
+  [txt("dom", "Sun"), 0],
 ];
 const semanaPassada = 370;
 const H = Object.fromEntries($$("[data-h]").map((e) => [e.dataset.h, e]));
@@ -770,10 +798,10 @@ let correndo = !calmo.matches;
 const duracao = (m) =>
   m < 60
     ? `${Math.floor(m)} min`
-    : `${Math.floor(m / 60)}h ${String(Math.floor(m % 60)).padStart(2, "0")}`;
+    : `${Math.floor(m / 60)}h ${String(Math.floor(m % 60)).padStart(2, "0")}${txt("", "m")}`;
 for (const m of materias) {
   m.li = document.createElement("li");
-  m.li.innerHTML = `<div>${m.nome}<small>Meta de ${m.meta} min</small></div><div class="trilho"><i></i></div><span class="n"></span><button type="button" aria-label="Trocar para ${m.nome}">Trocar</button>`;
+  m.li.innerHTML = `<div>${m.nome}<small>${txt("Meta de", "Goal:")} ${m.meta} min</small></div><div class="trilho"><i></i></div><span class="n"></span><button type="button" aria-label="${txt("Trocar para", "Switch to")} ${m.nome}">${txt("Trocar", "Switch")}</button>`;
   m.li.lastChild.onclick = () => {
     atual = m;
     correndo = true;
@@ -782,20 +810,24 @@ for (const m of materias) {
   };
   $(".h-materias ul").append(m.li);
 }
-for (const [d] of semana)
+for (const [n, [d]] of semana.entries())
   $(".barras").insertAdjacentHTML(
     "beforeend",
-    `<div class="${d === "sex" ? "hoje" : ""}"><i></i>${d}</div>`,
+    `<div class="${n === 4 ? "hoje" : ""}"><i></i>${d}</div>`,
   );
 function mostrarHoras() {
   const s = Math.floor(atual.min * 60);
   H.tempo.textContent = [s / 3600, (s / 60) % 60, s % 60]
     .map((n) => String(Math.floor(n)).padStart(2, "0"))
     .join(":");
-  H.estado.textContent = correndo ? "Em andamento" : "Pausado";
+  H.estado.textContent = correndo
+    ? txt("Em andamento", "Running")
+    : txt("Pausado", "Paused");
   H.materia.textContent = atual.nome;
   H.exercicio.textContent = atual.ex;
-  H.pausa.textContent = correndo ? "Pausar" : "Continuar";
+  H.pausa.textContent = correndo
+    ? txt("Pausar", "Pause")
+    : txt("Continuar", "Resume");
   semana[4][1] = materias.reduce((a, m) => a + m.min, 0);
   const total = semana.reduce((a, d) => a + d[1], 0);
   const maior = Math.max(130, ...semana.map((d) => d[1]));
@@ -806,14 +838,21 @@ function mostrarHoras() {
   const dif = total - semanaPassada;
   H.compara.textContent =
     Math.abs(dif) < 1
-      ? "Igual à semana passada até sexta"
-      : `${duracao(Math.abs(dif))} a ${dif > 0 ? "mais" : "menos"} que na semana passada até sexta`;
+      ? txt(
+          "Igual à semana passada até sexta",
+          "Same as last week through Friday",
+        )
+      : txt(
+          `${duracao(Math.abs(dif))} a ${dif > 0 ? "mais" : "menos"} que na semana passada até sexta`,
+          `${duracao(Math.abs(dif))} ${dif > 0 ? "more" : "less"} than last week through Friday`,
+        );
   for (const m of materias) {
     const [, trilho, n, botao] = m.li.children;
     trilho.firstChild.style.transform = `scaleX(${Math.min(1, m.min / m.meta)})`;
     n.textContent = m.min >= m.meta ? `${duracao(m.min)} ✓` : duracao(m.min);
     botao.disabled = m === atual;
-    botao.textContent = m === atual ? "Atual" : "Trocar";
+    botao.textContent =
+      m === atual ? txt("Atual", "Current") : txt("Trocar", "Switch");
   }
 }
 let ultimo = performance.now();
@@ -835,16 +874,39 @@ H.pausa.onclick = () => {
 /* Finanças: valores em centavos. A sobra da divisão fica com o dono da fatura. */
 const pessoas = { ana: "Ana", bruno: "Bruno" };
 const compras = [
-  { nome: "Mercado", dia: "05/01", v: 38640, com: [] },
-  { nome: "Internet", dia: "08/01", v: 11990, com: ["ana"] },
-  { nome: "Pizza de sábado", dia: "10/01", v: 14850, com: ["ana", "bruno"] },
-  { nome: "SSD, parcela 3 de 10", dia: "12/01", v: 5490, com: [] },
-  { nome: "Ingressos do cinema", dia: "17/01", v: 9600, com: ["bruno"] },
+  {
+    nome: txt("Mercado", "Groceries"),
+    dia: txt("05/01", "Jan 5"),
+    v: 38640,
+    com: [],
+  },
+  { nome: "Internet", dia: txt("08/01", "Jan 8"), v: 11990, com: ["ana"] },
+  {
+    nome: txt("Pizza de sábado", "Saturday pizza"),
+    dia: txt("10/01", "Jan 10"),
+    v: 14850,
+    com: ["ana", "bruno"],
+  },
+  {
+    nome: txt("SSD, parcela 3 de 10", "SSD, installment 3 of 10"),
+    dia: txt("12/01", "Jan 12"),
+    v: 5490,
+    com: [],
+  },
+  {
+    nome: txt("Ingressos do cinema", "Movie tickets"),
+    dia: txt("17/01", "Jan 17"),
+    v: 9600,
+    com: ["bruno"],
+  },
 ];
 const recebidos = new Set();
 let mensagemDe = null;
 const reais = (c) =>
-  (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  (c / 100).toLocaleString(txt("pt-BR", "en-US"), {
+    style: "currency",
+    currency: "BRL",
+  });
 const cota = (c) => Math.floor(c.v / (c.com.length + 1));
 const itensDe = (p) => compras.filter((c) => c.com.includes(p));
 const deve = (p) => itensDe(p).reduce((a, c) => a + cota(c), 0);
@@ -855,7 +917,7 @@ for (const c of compras) {
   )
     .map(
       ([id, n]) =>
-        `<button type="button" class="${id}" data-p="${id}" aria-label="Dividir ${c.nome} com ${n}">${n}</button>`,
+        `<button type="button" class="${id}" data-p="${id}" aria-label="${txt(`Dividir ${c.nome} com ${n}`, `Split ${c.nome} with ${n}`)}">${n}</button>`,
     )
     .join("")}</td><td class="n"><b></b></td>`;
   for (const btn of $$("button", c.tr))
@@ -870,7 +932,7 @@ for (const c of compras) {
 for (const [id, n] of Object.entries(pessoas)) {
   const li = document.createElement("li");
   li.className = id;
-  li.innerHTML = `<span>${n}</span><b></b><button type="button" aria-label="Mensagem para ${n}">Mensagem</button><button type="button" aria-label="Receber de ${n}">Receber</button>`;
+  li.innerHTML = `<span>${n}</span><b></b><button type="button" aria-label="${txt("Mensagem para", "Message for")} ${n}">${txt("Mensagem", "Message")}</button><button type="button" aria-label="${txt("Receber de", "Received from")} ${n}">${txt("Receber", "Received")}</button>`;
   const [, , msg, rec] = li.children;
   msg.onclick = () => {
     mensagemDe = mensagemDe === id ? null : id;
@@ -907,19 +969,22 @@ function mostrarFinancas() {
     msg.disabled = pago || !deve(id);
     rec.disabled = !deve(id);
     msg.ariaExpanded = mensagemDe === id;
-    rec.textContent = pago ? "Recebido, desfazer" : "Receber";
+    rec.textContent = pago
+      ? txt("Recebido, desfazer", "Received, undo")
+      : txt("Receber", "Received");
   }
   if (mensagemDe && !deve(mensagemDe)) mensagemDe = null;
   const caixa = $(".mensagem");
   caixa.hidden = !mensagemDe;
   $("[role=status]", caixa).textContent = "";
   if (mensagemDe) {
-    $("label", caixa).textContent = `Mensagem para ${pessoas[mensagemDe]}`;
+    $("label", caixa).textContent =
+      `${txt("Mensagem para", "Message for")} ${pessoas[mensagemDe]}`;
     const linhas = itensDe(mensagemDe).map(
       (c) => `• ${c.nome} (${c.dia}) — ${reais(cota(c))}`,
     );
     $("#msg").value =
-      `${linhas.join("\n")}\n\nSua parte ficou em ${reais(deve(mensagemDe))}.`;
+      `${linhas.join("\n")}\n\n${txt("Sua parte ficou em", "Your share is")} ${reais(deve(mensagemDe))}.`;
     $("#msg").rows = linhas.length + 2;
   }
 }
@@ -927,10 +992,13 @@ $("[data-f=copiar]").onclick = async () => {
   const s = $(".mensagem [role=status]");
   try {
     await navigator.clipboard.writeText($("#msg").value);
-    s.textContent = "Texto copiado";
+    s.textContent = txt("Texto copiado", "Text copied");
   } catch {
     $("#msg").select();
-    s.textContent = "Texto selecionado. Use Ctrl+C para copiar.";
+    s.textContent = txt(
+      "Texto selecionado. Use Ctrl+C para copiar.",
+      "Text selected. Press Ctrl+C to copy.",
+    );
   }
 };
 
@@ -977,7 +1045,11 @@ function criarGuia(id, demo, zerar, passos) {
     for (const a of $$(".aqui", demo)) a.classList.remove("aqui");
     if (n < passos.length) passos[n].alvo()?.classList.add("aqui");
     botao.textContent =
-      n === passos.length ? "Recomeçar" : n ? "Próximo passo" : "Ver exemplo";
+      n === passos.length
+        ? txt("Recomeçar", "Start over")
+        : n
+          ? txt("Próximo passo", "Next step")
+          : txt("Ver exemplo", "See example");
   }
   botao.onclick = () => {
     if (n === passos.length) {
@@ -1083,7 +1155,9 @@ function criarTroca(el) {
       paineis[i].inert = i !== aberta;
       paineis[i].classList.toggle("fora", i !== aberta);
     });
-    seguinte.textContent = aberta ? `← Ver ${nomes[0]}` : `Ver ${nomes[1]} →`;
+    seguinte.textContent = aberta
+      ? `← ${txt("Ver", "See")} ${nomes[0]}`
+      : `${txt("Ver", "See")} ${nomes[1]} →`;
   }
   function comecar(entra) {
     const alturas = paineis.map((p) => {
@@ -1379,7 +1453,9 @@ function criarGrupo(el, aparencia) {
       paineis[i].classList.toggle("fora", i !== aberta);
       puxadores[i].hidden = i === aberta && !mexendo;
     });
-    seguinte.textContent = aberta ? `← Ver ${nomes[0]}` : `Ver ${nomes[1]} →`;
+    seguinte.textContent = aberta
+      ? `← ${txt("Ver", "See")} ${nomes[0]}`
+      : `${txt("Ver", "See")} ${nomes[1]} →`;
   }
   function posicionar() {
     const giro = Math.max(-1, Math.min(1, vel * 0.4));
@@ -1935,12 +2011,18 @@ copiar.onclick = async () => {
   const aviso = copiar.lastChild;
   try {
     await navigator.clipboard.writeText($(".email").textContent);
-    aviso.textContent = "E-mail copiado";
+    aviso.textContent = txt("E-mail copiado", "Email copied");
   } catch {
     getSelection().selectAllChildren($(".email"));
-    aviso.textContent = "Selecionado, use Ctrl+C";
+    aviso.textContent = txt(
+      "Selecionado, use Ctrl+C",
+      "Selected, press Ctrl+C",
+    );
   }
-  setTimeout(() => (aviso.textContent = "Copiar e-mail"), 3000);
+  setTimeout(
+    () => (aviso.textContent = txt("Copiar e-mail", "Copy email")),
+    3000,
+  );
 };
 
 function abrirEndereco() {

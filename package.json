@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "lint": "eslint \"*.js\"",
-    "format": "prettier --write index.html en/index.html styles.css en/styles.css \"*.js\" package.json .github/workflows/quality-gate.yml",
-    "format:check": "prettier --check index.html en/index.html styles.css en/styles.css \"*.js\" package.json .github/workflows/quality-gate.yml",
+    "format": "prettier --write index.html en/index.html styles.css \"*.js\" package.json .github/workflows/quality-gate.yml",
+    "format:check": "prettier --check index.html en/index.html styles.css \"*.js\" package.json .github/workflows/quality-gate.yml",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -13,7 +13,7 @@
       "eslint",
       "prettier --check"
     ],
-    "./{index.html,en/index.html,styles.css,en/styles.css,package.json,.github/workflows/quality-gate.yml}": "prettier --check"
+    "./{index.html,en/index.html,styles.css,package.json,.github/workflows/quality-gate.yml}": "prettier --check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

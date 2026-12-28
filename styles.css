@@ -1,3 +1,10 @@
+/* Cantarell, sob a SIL Open Font License: assets/Cantarell-OFL.txt */
+@font-face {
+  font-family: Cantarell;
+  src: url("assets/Cantarell.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
 :root {
   --m: clamp(18px, 5.4vw, 88px);
   --bicho: #f4683f;
@@ -138,7 +145,15 @@ input[type="radio"]:focus-visible + span {
 header {
   position: relative;
   z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 24px;
   padding: 24px var(--m);
+}
+.idioma {
+  padding: 5px 0;
 }
 nav {
   display: flex;
@@ -1468,6 +1483,15 @@ footer {
   }
 }
 @media (max-width: 560px) {
+  header {
+    padding-top: 12px;
+    font-size: 16px;
+  }
+  header nav {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    column-gap: 10px;
+  }
   .o-app {
     grid-template-columns: minmax(0, 1fr);
   }

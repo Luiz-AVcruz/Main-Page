@@ -1,326 +1,463 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-hora="tarde">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Luiz Augusto, software developer with experience in web applications, data integration, and software testing."
+      content="Luiz Augusto, software developer. Builds web applications, from the interface to database integration."
     />
-    <title>Luiz Augusto — Software Developer</title>
-    <meta name="color-scheme" content="light dark" />
-    <script src="../theme.js"></script>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Luiz Augusto · Software developer</title>
+    <link rel="alternate" hreflang="pt-BR" href="https://luiz-avcruz.com.br/" />
+    <link rel="alternate" hreflang="en" href="https://luiz-avcruz.com.br/en/" />
+    <link
+      rel="preload"
+      href="../assets/Cantarell.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../styles.css" />
     <script src="../language.js"></script>
-    <script src="../project-gallery.js" defer></script>
   </head>
   <body>
-    <div class="page">
-      <header class="site-header">
-        <nav aria-label="On this page">
-          <a href="#about">About me</a>
-          <a href="#project">Projects</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="header-preferences">
-          <nav aria-label="Language">
-            <a
-              href="../?lang=pt-BR"
-              data-language="pt-BR"
-              hreflang="pt-BR"
-              lang="pt-BR"
-              >Português</a
-            >
-            <span aria-current="true">English</span>
-          </nav>
-          <label class="theme-picker" hidden>
-            Theme
-            <select data-theme-picker>
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </label>
-        </div>
-      </header>
-
-      <main>
-        <section class="intro split" aria-labelledby="name">
-          <div class="intro-identity">
-            <h1 id="name">Luiz</h1>
-            <p class="intro-role">Software Developer</p>
-          </div>
-          <div class="intro-summary">
-            <p>
-              My experience in web development spans user interfaces and
-              database integration. I’ve also worked in software testing.
-            </p>
-            <div class="intro-links">
-              <a class="intro-primary" href="#about"
-                >About me <span aria-hidden="true">↓</span></a
-              >
-              <div class="intro-contact">
-                <a
-                  href="mailto:contato@luiz-avcruz.com.br"
-                  aria-label="Send an email"
-                  title="Send an email"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m4 7 8 6 8-6" /></svg
-                ></a>
-                <a
-                  href="https://www.linkedin.com/in/luiz-augusto-vitorino-cruz/"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    aria-hidden="true"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M5 8.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5ZM3.5 10h3v10h-3Zm6 0h3v1.4a4 4 0 0 1 3.2-1.6c2.5 0 4.3 1.6 4.3 4.7V20h-3v-5.1c0-1.5-.7-2.3-1.9-2.3-1.5 0-2.6 1-2.6 2.6V20h-3Z"
-                    /></svg
-                ></a>
-                <a
-                  href="https://github.com/Luiz-AVcruz"
-                  aria-label="GitHub"
-                  title="GitHub"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    aria-hidden="true"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.82c.85 0 1.7.11 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
-                    /></svg
-                ></a>
-              </div>
-              >
-            </div>
-          </div>
-        </section>
-
-        <section
-          class="section split about"
-          id="about"
-          aria-labelledby="about-title"
+    <svg width="0" height="0" class="oculto" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 16 16">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+        />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 16 16">
+        <path
+          d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"
+        />
+      </symbol>
+      <symbol id="i-email" viewBox="0 0 16 16">
+        <path
+          d="M1.5 2.5h13A1.5 1.5 0 0 1 16 4v.4L8 9.3 0 4.4V4a1.5 1.5 0 0 1 1.5-1.5ZM0 6.1l8 4.9 8-4.9V12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12Z"
+        />
+      </symbol>
+    </svg>
+    <div id="inicio" class="cena">
+      <canvas class="fundo" aria-hidden="true"></canvas>
+      <header>
+        <a
+          class="idioma"
+          href="../?lang=pt-BR"
+          data-language="pt-BR"
+          hreflang="pt-BR"
+          lang="pt-BR"
+          >Português</a
         >
-          <h2 id="about-title">About me</h2>
+        <nav aria-label="On this page">
+          <a href="#aplicativos">Apps</a><a href="#mods">Mods</a
+          ><a href="#sobre">About me</a><a href="#contato">Contact</a>
+        </nav>
+      </header>
+      <h1>Luiz Augusto</h1>
+      <canvas class="frente" aria-hidden="true"></canvas>
+      <div class="terra">
+        <div>
+          <p class="cargo">Software developer</p>
+          <p>
+            I build web applications, from the interface to database
+            integration. I also have experience in technical support.
+          </p>
+          <p class="links">
+            <a class="ver" href="#aplicativos">See projects</a
+            ><a class="botao" href="mailto:contato@luiz-avcruz.com.br"
+              ><svg class="icone" aria-hidden="true">
+                <use href="#i-email" /></svg
+              >Email</a
+            ><a
+              class="botao"
+              href="https://www.linkedin.com/in/luiz-augusto-vitorino-cruz/"
+              ><svg class="icone" aria-hidden="true">
+                <use href="#i-linkedin" /></svg
+              >LinkedIn</a
+            ><a class="botao" href="https://github.com/Luiz-AVcruz"
+              ><svg class="icone" aria-hidden="true">
+                <use href="#i-github" /></svg
+              >GitHub</a
+            >
+          </p>
+        </div>
+        <div class="posse">
+          <button type="button" data-posse>
+            <span>Play as the creature</span><kbd>F9</kbd>
+          </button>
+          <p class="dica" hidden>Arrow keys to walk and jump</p>
+          <div
+            class="direcao"
+            role="group"
+            aria-label="Move the creature"
+            hidden
+          >
+            <button type="button" data-tecla="ArrowLeft" aria-label="Left">
+              ←</button
+            ><button type="button" data-tecla="ArrowUp" aria-label="Jump">
+              ↑</button
+            ><button type="button" data-tecla="ArrowRight" aria-label="Right">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="grupo" id="aplicativos">
+        <div class="cabeca">
+          <div><h2>Apps</h2></div>
+          <div class="abas" role="tablist" aria-label="Apps" hidden>
+            <button type="button" role="tab" id="a-horas" aria-controls="horas">
+              Horas<small>Study time</small>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="a-financas"
+              aria-controls="financas"
+            >
+              Finanças<small>Shared expenses</small>
+            </button>
+          </div>
+        </div>
+        <div class="palco">
+          <section id="horas" class="obra livre" aria-labelledby="t-horas">
+            <div class="texto">
+              <h3 id="t-horas" lang="pt-BR">Horas</h3>
+              <p class="tipo">
+                App for Linux, Windows and macOS, in Portuguese
+              </p>
+              <p>
+                Tracks how long you study each subject and shows how much is
+                left to reach your goal for the day.
+              </p>
+              <p class="teste">
+                Switch subjects or pause the timer to try it out.
+              </p>
+              <p class="links">
+                <a
+                  class="botao"
+                  href="https://github.com/Luiz-AVcruz/Controle-Estudos"
+                  aria-label="View the Horas code on GitHub"
+                  ><svg class="icone" aria-hidden="true">
+                    <use href="#i-github" /></svg
+                  >View code</a
+                ><span>TypeScript, Tauri, SQLite</span>
+              </p>
+            </div>
+            <div class="janela h-app">
+              <div class="topo">
+                <b
+                  ><img
+                    src="../assets/horas-icon.png"
+                    alt=""
+                    width="26"
+                    height="26"
+                  />Horas</b
+                ><span>Sped-up example: 1 second is 1 minute</span>
+              </div>
+              <div class="h-corpo">
+                <div class="h-crono">
+                  <div class="linha">
+                    <b>Timer</b><span data-h="estado"></span>
+                  </div>
+                  <h4 data-h="materia"></h4>
+                  <div
+                    class="digitos"
+                    data-h="tempo"
+                    role="timer"
+                    aria-live="off"
+                  ></div>
+                  <p data-h="exercicio"></p>
+                  <button type="button" class="cheio" data-h="pausa">
+                    Pause
+                  </button>
+                </div>
+                <div class="h-semana">
+                  <div class="linha">
+                    <b>Week</b><span data-h="total"></span>
+                  </div>
+                  <div class="barras" aria-hidden="true"></div>
+                  <p data-h="compara"></p>
+                </div>
+                <div class="h-materias">
+                  <h4>Subjects</h4>
+                  <ul></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="financas" class="obra livre" aria-labelledby="t-fin">
+            <div class="texto">
+              <h3 id="t-fin" lang="pt-BR">Finanças</h3>
+              <p class="tipo">App for Linux, in Portuguese</p>
+              <p>
+                When you pay for other people’s purchases with your card, the
+                bill doesn’t say how much you actually spent. Finanças works out
+                your share and keeps track of who still has to pay you back.
+              </p>
+              <p class="teste">
+                Pick a name to split a purchase and watch your share change.
+              </p>
+              <p class="links">
+                <a
+                  class="botao"
+                  href="https://github.com/Luiz-AVcruz/Controle-Financas"
+                  aria-label="View the Finanças code on GitHub"
+                  ><svg class="icone" aria-hidden="true">
+                    <use href="#i-github" /></svg
+                  >View code</a
+                ><span>Python, Tauri, SQLite</span>
+              </p>
+            </div>
+            <div class="janela f-app">
+              <div class="topo">
+                <b
+                  ><img
+                    src="../assets/financas-icon.png"
+                    alt=""
+                    width="26"
+                    height="26"
+                  />Finanças</b
+                ><span>Sample amounts</span>
+              </div>
+              <div class="f-resumo">
+                <div><span>January card bill</span><b data-f="total"></b></div>
+                <div class="sua">
+                  <span>Your share</span><b data-f="sua" aria-live="polite"></b>
+                </div>
+                <div class="f-barra" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Purchase</th>
+                    <th>Split with</th>
+                    <th class="n">Your share</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <h4>Owed to you</h4>
+              <ul class="acertos"></ul>
+              <div class="mensagem" hidden>
+                <label for="msg"></label>
+                <textarea id="msg" readonly></textarea>
+                <button type="button" class="cheio" data-f="copiar">
+                  Copy text</button
+                ><span role="status"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="grupo" id="mods">
+        <div class="cabeca">
           <div>
+            <h2>Game mods</h2>
+            <p>A mod is an extra feature made for an existing game.</p>
+          </div>
+          <div class="abas" role="tablist" aria-label="Game mods" hidden>
+            <button type="button" role="tab" id="a-osp" aria-controls="osp">
+              Open Session Panel<small>For Teardown</small>
+            </button>
+            <button type="button" role="tab" id="a-repo" aria-controls="repo">
+              Control R.E.P.O.<small>For R.E.P.O.</small>
+            </button>
+          </div>
+        </div>
+        <div class="palco">
+          <section id="osp" class="obra guiada" aria-labelledby="t-osp">
+            <div class="texto">
+              <h3 id="t-osp">Open Session Panel</h3>
+              <p class="tipo">Mod for Teardown</p>
+              <p>
+                The host gives each friend a role, and the role decides what
+                they can do in the session.
+              </p>
+              <p class="links">
+                <a
+                  class="botao"
+                  href="https://github.com/Luiz-AVcruz/Open-Session-Panel-OSP"
+                  aria-label="View the Open Session Panel code on GitHub"
+                  ><svg class="icone" aria-hidden="true">
+                    <use href="#i-github" /></svg
+                  >View code</a
+                ><span>Lua</span>
+              </p>
+            </div>
+            <div class="janela o-app">
+              <div class="topo">
+                <b>Open Session Panel</b><span>Sample session</span>
+              </div>
+              <div class="o-lado">
+                <fieldset class="o-jogadores">
+                  <legend>Players</legend>
+                </fieldset>
+                <label for="cargo">Role for <span data-o="nome"></span></label>
+                <select id="cargo"></select>
+              </div>
+              <div class="o-perms">
+                <h4>Permissions for <span data-o="cargo"></span></h4>
+                <ul></ul>
+              </div>
+            </div>
+            <div class="guia" data-guia="osp">
+              <p>
+                Three friends joined your session. For now, none of them can
+                change anything.
+              </p>
+              <ol>
+                <li data-n="1">
+                  <b>Give Ana the Helper role</b
+                  ><span
+                    >Ana can now heal and bring other players. Freezing and
+                    flying, for example, are still blocked.</span
+                  >
+                </li>
+                <li data-n="2">
+                  <b>See what Caio can do</b
+                  ><span>Caio is still a guest, with everything blocked.</span>
+                </li>
+                <li data-n="3">
+                  <b>Let guests change the rain</b
+                  ><span
+                    >The change applies to the whole role. Bruno is a guest too,
+                    so Bruno got the same permission.</span
+                  >
+                </li>
+              </ol>
+              <button type="button"></button>
+            </div>
+          </section>
+
+          <section id="repo" class="obra livre" aria-labelledby="t-repo">
+            <div class="texto">
+              <h3 id="t-repo">Control R.E.P.O.</h3>
+              <p class="tipo">Mod for R.E.P.O.</p>
+              <p>
+                In this game, people run from monsters controlled by the
+                computer. The mod lets one of them control a monster and chase
+                their friends.
+              </p>
+              <p>
+                The game has no such option. The mod takes over the computer’s
+                decisions in the middle of a match, then hands the monster back.
+              </p>
+              <p class="links">
+                <a
+                  class="botao"
+                  href="https://github.com/Luiz-AVcruz/Control-REPO"
+                  aria-label="View the Control R.E.P.O. code on GitHub"
+                  ><svg class="icone" aria-hidden="true">
+                    <use href="#i-github" /></svg
+                  >View code</a
+                ><span>C#, BepInEx, .NET</span>
+              </p>
+            </div>
+            <div class="janela r-app">
+              <div class="topo">
+                <b>Control R.E.P.O.</b><span>Illustration of the mod</span>
+              </div>
+              <fieldset class="r-quem">
+                <legend>Who controls the monster?</legend>
+                <label
+                  ><input type="radio" name="quem" value="ia" checked /><span
+                    >The computer</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="quem" value="voce" /><span
+                    >You</span
+                  ></label
+                >
+              </fieldset>
+              <canvas
+                class="sala"
+                tabindex="0"
+                role="img"
+                aria-label="A room with a monster and two friends. With You selected, the arrow keys move the monster."
+              ></canvas>
+              <p class="r-dica" role="status"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="sobre" aria-labelledby="t-sobre">
+        <div class="cabeca">
+          <div><h2 id="t-sobre">About me</h2></div>
+        </div>
+        <div class="comodo">
+          <div class="relato">
             <p>
-              I like adapting the tools I use every day. I use Linux, and when
-              I’m missing a feature for organizing my studies or tracking my
-              finances, I sometimes build a tool of my own.
+              I use Linux and like adapting the tools I use every day. Sometimes
+              I end up building my own, like Horas, to track the time I spend
+              studying, and Finanças, to organize my expenses.
             </p>
             <p>
               I started making mods to solve problems that came up while playing
-              with friends. I enjoy figuring out what’s missing, building a
-              solution, and trying it in-game to see if it makes things easier
-              for the people playing.
+              with friends. I like going back to the game with them to see if
+              the change helped.
+            </p>
+            <p>
+              Besides development and support, I’ve also worked in software
+              testing.
             </p>
           </div>
-        </section>
-
-        <section class="section" id="project" aria-labelledby="project-title">
-          <h2 id="project-title">Projects</h2>
-          <div class="project-group">
-            <div class="project-group-heading">
-              <h3 id="apps-title">Applications</h3>
-              <div
-                class="project-controls"
-                role="group"
-                aria-label="Browse applications"
-              >
-                <a href="#app-financas" data-direction="-1"
-                  ><span aria-hidden="true">←</span> Previous</a
-                >
-                <a href="#app-horas" data-direction="1"
-                  >Next <span aria-hidden="true">→</span></a
-                >
-              </div>
+          <dl>
+            <div>
+              <dt>Experience</dt>
+              <dd>Web development, technical support and software testing</dd>
             </div>
-            <div
-              class="project-track"
-              role="region"
-              aria-labelledby="apps-title"
-              tabindex="0"
-            >
-              <article class="project-entry" id="app-financas">
-                <div>
-                  <h4 lang="pt-BR">Finanças</h4>
-                  <p class="project-tech">Python · Tauri · SQLite</p>
-                  <p>
-                    A Linux app for tracking installments, subscriptions, and
-                    shared expenses. Data stays on the computer.
-                  </p>
-                  <a
-                    href="https://github.com/Luiz-AVcruz/Controle-Financas"
-                    aria-label="View source on GitHub — Finanças"
-                    >View source on GitHub</a
-                  >
-                </div>
-                <figure class="project-visual">
-                  <img
-                    class="project-icon"
-                    src="../assets/financas-icon.png"
-                    width="128"
-                    height="128"
-                    alt=""
-                  />
-                </figure>
-              </article>
-              <article class="project-entry" id="app-horas">
-                <div>
-                  <h4 lang="pt-BR">Horas</h4>
-                  <p class="project-tech">TypeScript · Tauri · SQLite</p>
-                  <p>
-                    A Linux app that tracks study time by subject and exercise.
-                    Set study goals and compare time spent by week or month.
-                  </p>
-                  <a
-                    href="https://github.com/Luiz-AVcruz/Controle-Estudos"
-                    aria-label="View source on GitHub — Horas"
-                    >View source on GitHub</a
-                  >
-                </div>
-                <figure class="project-visual">
-                  <img
-                    class="project-icon"
-                    src="../assets/horas-icon.png"
-                    width="128"
-                    height="128"
-                    alt=""
-                  />
-                </figure>
-              </article>
+            <div>
+              <dt>Apps</dt>
+              <dd>TypeScript, Python, Tauri and SQLite</dd>
             </div>
-          </div>
-          <div class="project-group">
-            <div class="project-group-heading">
-              <h3 id="mods-title">Game mods</h3>
-              <div
-                class="project-controls"
-                role="group"
-                aria-label="Browse game mods"
-              >
-                <a href="#mod-osp" data-direction="-1"
-                  ><span aria-hidden="true">←</span> Previous</a
-                >
-                <a href="#mod-control-repo" data-direction="1"
-                  >Next <span aria-hidden="true">→</span></a
-                >
-              </div>
+            <div>
+              <dt>Mods</dt>
+              <dd>C#, .NET, BepInEx and Lua</dd>
             </div>
-            <div
-              class="project-track"
-              id="mods-track"
-              role="region"
-              aria-labelledby="mods-title"
-              tabindex="0"
-            >
-              <article class="project-entry" id="mod-osp">
-                <div>
-                  <h4>Open Session Panel (OSP)</h4>
-                  <p class="project-tech">Lua · Teardown</p>
-                  <p>
-                    A panel for managing Teardown sessions. The host can
-                    delegate actions through roles and keep those assignments
-                    between missions.
-                  </p>
-                  <p class="project-credit">
-                    I directed and reviewed development, with Codex assisting on
-                    the Lua code and documentation.
-                  </p>
-                  <a
-                    href="https://github.com/Luiz-AVcruz/Open-Session-Panel-OSP"
-                    aria-label="View source on GitHub — Open Session Panel"
-                    >View source on GitHub</a
-                  >
-                </div>
-                <figure class="project-visual">
-                  <img
-                    src="../assets/osp-cover.png"
-                    width="512"
-                    height="292"
-                    alt="OSP — Host/Admin Panel"
-                  />
-                  <figcaption>Official mod cover</figcaption>
-                </figure>
-              </article>
-
-              <article class="project-entry" id="mod-control-repo">
-                <div>
-                  <h4>Control R.E.P.O.</h4>
-                  <p class="project-tech">C# · R.E.P.O.</p>
-                  <p>
-                    A mod that lets the host take control of an Upscream and
-                    switch between manual control and the game’s AI.
-                  </p>
-                  <p class="project-credit">
-                    The documented spawn and possession tests were run as the
-                    host.
-                  </p>
-                  <a
-                    href="https://github.com/Luiz-AVcruz/Control-REPO"
-                    aria-label="View source on GitHub — Control R.E.P.O."
-                    >View source on GitHub</a
-                  >
-                </div>
-                <figure class="project-visual">
-                  <ol
-                    class="project-flow"
-                    role="list"
-                    aria-label="Control sequence"
-                  >
-                    <li>Ghost mode</li>
-                    <li>Manual control</li>
-                    <li>Game AI</li>
-                  </ol>
-                  <figcaption>Control handoff diagram</figcaption>
-                </figure>
-              </article>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer
-        class="section split"
-        id="contact"
-        aria-labelledby="contact-title"
-      >
-        <div>
-          <h2 id="contact-title">Contact</h2>
-          <p>If you’d like to talk about a role, get in touch.</p>
+          </dl>
         </div>
-        <ul class="contact-links" role="list">
-          <li>
-            <a href="mailto:contato@luiz-avcruz.com.br"
-              >contato@luiz-avcruz.com.br</a
-            >
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/luiz-augusto-vitorino-cruz/"
-              >LinkedIn</a
-            >
-          </li>
-          <li><a href="https://github.com/Luiz-AVcruz">GitHub</a></li>
-        </ul>
-      </footer>
-    </div>
+      </section>
+    </main>
+    <footer id="contato">
+      <div class="gruta">
+        <div class="placas">
+          <h2>Contact</h2>
+          <a
+            class="placa"
+            href="https://www.linkedin.com/in/luiz-augusto-vitorino-cruz/"
+            ><svg class="icone" aria-hidden="true">
+              <use href="#i-linkedin" /></svg
+            ><span
+              ><b>LinkedIn</b><small>luiz-augusto-vitorino-cruz</small></span
+            ></a
+          >
+          <a class="placa" href="https://github.com/Luiz-AVcruz"
+            ><svg class="icone" aria-hidden="true"><use href="#i-github" /></svg
+            ><span><b>GitHub</b><small>Luiz-AVcruz</small></span></a
+          >
+        </div>
+        <div class="palanque">
+          <a class="email" href="mailto:contato@luiz-avcruz.com.br"
+            >contato@luiz-avcruz.com.br</a
+          ><canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="piso">
+        <button type="button" class="botao copiar">
+          <svg class="icone" aria-hidden="true"><use href="#i-email" /></svg
+          ><span role="status">Copy email</span></button
+        ><a class="botao" href="#inicio">Back to top ↑</a>
+      </div>
+    </footer>
+    <script src="../main.js"></script>
   </body>
 </html>
