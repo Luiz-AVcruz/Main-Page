@@ -1465,6 +1465,11 @@ function criarGrupo(el, aparencia) {
       paineis[i].style.transform = parado
         ? ""
         : `translateX(${x}px) rotate(${giro}deg)`;
+      // Em telas largas, só 88px de cada lado mostram o painel que está fora.
+      const fora = passoW - palco.clientWidth + 72;
+      paineis[i].style.clipPath = parado
+        ? ""
+        : `inset(0 ${Math.max(0, x - fora)}px 0 ${Math.max(0, -x - fora)}px round 14px)`;
       // O nome na ponta acompanha o painel e some quando ele entra.
       const perto = Math.abs(i - pos);
       puxadores[i].style.transform =

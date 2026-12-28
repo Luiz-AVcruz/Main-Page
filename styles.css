@@ -1082,7 +1082,7 @@ main {
   color: #ffb199;
 }
 /* aplicativos: o painel que entra é recortado por cima do outro */
-.com-abas .palco:not(.mexendo) > .livre.fora {
+.com-abas #aplicativos .palco:not(.mexendo) > .fora {
   visibility: hidden;
 }
 .palco > .entrando {
