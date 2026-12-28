@@ -1257,7 +1257,7 @@ function cavar() {
     ".terra",
   ].map(cx);
   const l = celular ? 26 : Math.max(38, Math.min(66, W * 0.042));
-  const beira = W - (celular ? 60 : apps.x + l * 1.4);
+  const beira = W - (celular ? Math.max(60, apps.x + 42) : apps.x + l * 1.4);
   const rama = [];
   const boca = (x, y, s) => {
     const r = l * 0.55;
